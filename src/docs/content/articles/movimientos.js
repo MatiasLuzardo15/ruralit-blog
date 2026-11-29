@@ -59,6 +59,7 @@ export const movimientosArticles = [
         ['**Categoría**', 'Cualquier categoría o una en particular.'],
         ['**Código**', 'Para filtrar por el código contable de la categoría.'],
         ['**Divisa**', 'Todas las divisas o solo una.'],
+        ['**Proyecto**', 'Todos, Sin proyecto o un proyecto en particular.'],
         ['**Período**', 'Un mes con las flechas de mes anterior y siguiente, «Mes actual» o «Todo el historial».'],
       ),
       tip('La búsqueda de texto puede recorrer **todo el historial**, no solo el mes que estás viendo: mientras lo hace, aparece «Buscando en todo el historial…».'),

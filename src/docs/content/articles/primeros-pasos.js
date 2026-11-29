@@ -22,7 +22,7 @@ export const primerosPasosArticles = [
         ['**Movimientos**', 'El historial completo de ingresos y gastos, con fechas, monedas, categorías, impuestos y notas.'],
         ['**Stock**', 'Los recursos físicos del campo: animales, cultivos, leche, insumos y maquinaria, con su saldo.'],
         ['**Balances**', 'El resultado del mes, el trimestre o el año: ingresos, gastos, margen y de dónde viene cada número.'],
-        ['**Proyectos**', 'Separar una inversión, una actividad, una meta de ahorro o un activo para medirlo por su cuenta.'],
+        ['**Proyectos**', 'No es una sección: es una opción del registro para separar una inversión, una actividad, una meta de ahorro o un activo, y se sigue desde Balances.'],
         ['**Reportes**', 'Informes en PDF o CSV para compartir. Disponible en Ruralit Pro.'],
         ['**Ajustes**', 'Tu cuenta, tus establecimientos, el equipo, las monedas, las categorías, los impuestos y la seguridad.'],
       ),
@@ -156,12 +156,13 @@ export const primerosPasosArticles = [
       p('A la izquierda hay una **barra lateral** con dos grupos:'),
       list(
         '**Navegación**: Inicio.',
-        '**Gestión de datos**: Movimientos, Stock, Balances, Proyectos y, si tienes Ruralit Pro, Reportes.',
+        '**Gestión de datos**: Movimientos, Stock y Balances.',
       ),
+      p('**Reportes** se abre con su ícono en la parte de arriba de la barra. Los proyectos se siguen desde **Balances**.'),
       p('Al pie de la barra está el **selector de establecimiento** y, debajo, el menú de tu cuenta, desde donde llegas a Ajustes, a esta documentación y a cerrar sesión. La flecha junto al logo contrae la barra para dejar más espacio a los datos.'),
 
       h2('En el celular'),
-      p('Abajo hay una **barra de navegación** con Inicio, Movimientos, Balances, Proyectos y **Más**. «Más» abre Reportes (si tienes Pro) y Ajustes.'),
+      p('Abajo hay una **barra de navegación** con Inicio, Movimientos, el botón **+**, Balances y **Más**. El **+** abre el registro; «Más» abre Reportes y Ajustes.'),
       list(
         '**Stock** está junto a Movimientos: arriba de la lista hay un selector para cambiar entre **Movimientos** y **Stock**.',
         'La **campana** de Inicio abre tus notificaciones pendientes; las que ya leíste se pueden descartar.',

@@ -38,7 +38,7 @@ export const stockArticles = [
 
       h2('General y en proyectos'),
       p('Los recursos pueden pertenecer al **stock general** del campo o a un **proyecto** (por ejemplo, el lote de novillos de una invernada). El selector de alcance te deja ver General, En proyectos o Todos.'),
-      note('Los recursos de un proyecto se editan desde ese proyecto en **Proyectos**, para que su seguimiento quede completo.'),
+      note('Los recursos de un proyecto se editan desde la hoja de ese proyecto, en **Balances › Proyectos**, para que su seguimiento quede completo. Tampoco cuentan en el [rodeo](/docs/ganaderia/arma-tu-rodeo).'),
 
       h2('Dónde está'),
       list(

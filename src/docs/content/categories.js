@@ -41,7 +41,7 @@ export const DOC_CATEGORIES = [
   {
     id: 'proyectos',
     title: 'Proyectos',
-    description: 'Inversiones, actividades, metas de ahorro y activos, cada uno con su seguimiento.',
+    description: 'Inversiones, actividades, metas de ahorro y activos: se eligen en el registro y se siguen en Balances.',
   },
   {
     id: 'reportes',

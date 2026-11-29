@@ -1,3 +1,5 @@
+> **Desactualizado (noviembre de 2026).** Este archivo describe la pantalla anterior de Proyectos. Desde noviembre de 2026, Proyectos es una opción del registro principal y su seguimiento está en Balances › Proyectos. La guía vigente está en `/docs/proyectos`.
+
 # Guía de Movimientos: Proyectos e Inversiones
 
 En Ruralit, los movimientos no solo viven en la libreta general, sino que pueden vincularse a **Proyectos Directos** o **Metas de Ahorro** para un seguimiento quirúrgico de tu salud financiera.

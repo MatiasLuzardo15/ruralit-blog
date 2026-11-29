@@ -63,7 +63,8 @@ export const ajustesArticles = [
       path('Ajustes', 'Este establecimiento', 'Datos del establecimiento'),
       list(
         '**Nombre del Establecimiento**: el nombre comercial de tu campo o explotación.',
-        '**Tipo de Producción**: Ganadería, Lechería, Agricultura, Servicios, Ovina, Mixto o Personalizado. Define el rubro principal para sugerir categorías.',
+        '**Tipo de Producción**: Ganadería, Lechería, Agricultura, Servicios, Ovina, Mixto o Personalizado. Define el rubro principal para sugerir categorías y, en Ganadería, Lechería, Ovina o Mixto, ofrece el [rodeo](/docs/ganaderia/arma-tu-rodeo).',
+        '**Superficie (ha)**: opcional. Los [indicadores ganaderos](/docs/ganaderia/indicadores-ganaderos) la usan para el resultado por hectárea. Solo un administrador la cambia.',
         '**Gestión para Terceros**: asigna este establecimiento a otra persona o familia, si lo administras por cuenta de alguien.',
       ),
 

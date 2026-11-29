@@ -128,7 +128,7 @@ export const registrarArticles = [
         ['**Clasificación**', 'La categoría, agrupada por macrocategoría. Puedes crear una nueva sin salir del formulario.'],
         ['**Fecha de Operación**', 'Hoy por defecto. Cámbiala si estás cargando algo atrasado.'],
         ['**Observaciones**', 'Opcional: proveedor, número de factura, a quién se le vendió.'],
-        ['**Proyecto vinculado**', 'Opcional: el proyecto al que pertenece este dinero.'],
+        ['**Proyecto**', 'Opcional: enciéndelo para elegir el proyecto al que pertenece este dinero, o crea uno con **Nuevo proyecto**. Ver [Registrar en un proyecto](/docs/proyectos/registrar-en-un-proyecto).'],
         ['**Stock**', 'Opcional: el recurso, la cantidad y la unidad que entran o salen con esta operación.'],
       ),
       p('Al terminar, toca **Confirmar Registro**. Si estás editando un registro existente, el botón dice **Guardar Cambios**.'),
