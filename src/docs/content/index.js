@@ -5,6 +5,7 @@ import { ruliArticles } from './articles/ruli.js';
 import { registrarArticles } from './articles/registrar.js';
 import { movimientosArticles } from './articles/movimientos.js';
 import { stockArticles } from './articles/stock.js';
+import { ganaderiaArticles } from './articles/ganaderia.js';
 import { balancesArticles } from './articles/balances.js';
 import { proyectosArticles } from './articles/proyectos.js';
 import { reportesArticles } from './articles/reportes.js';
@@ -27,6 +28,7 @@ const ARTICLES_BY_CATEGORY = {
   registrar: registrarArticles,
   movimientos: movimientosArticles,
   stock: stockArticles,
+  ganaderia: ganaderiaArticles,
   balances: balancesArticles,
   proyectos: proyectosArticles,
   reportes: reportesArticles,

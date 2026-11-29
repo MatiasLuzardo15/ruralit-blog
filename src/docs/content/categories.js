@@ -29,6 +29,11 @@ export const DOC_CATEGORIES = [
     description: 'Animales, cultivos, insumos y maquinaria con su saldo, stock mínimo e historial.',
   },
   {
+    id: 'ganaderia',
+    title: 'Ganadería',
+    description: 'El rodeo por categoría, los cambios de categoría, los kilos y los indicadores ganaderos de Balances.',
+  },
+  {
     id: 'balances',
     title: 'Balances',
     description: 'Resultados por mes, trimestre o año, rentabilidad, ejercicio agrícola y cierres.',
