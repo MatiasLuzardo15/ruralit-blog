@@ -2,6 +2,17 @@ import React from 'react';
 // BlogSection.jsx
 const articles = [
   {
+    id: 5,
+    category: 'Producto',
+    title: 'Tu rodeo por categoría, con kilos e indicadores ganaderos',
+    excerpt:
+      'Lleva las cabezas por categoría, anota los kilos, cambia animales de categoría y mira el resultado por hectárea y por cabeza en Balances. En todos los planes.',
+    date: 'Noviembre 2026',
+    readTime: '4 min',
+    featured: true,
+    link: '/novedades/rodeo-y-ganaderia',
+  },
+  {
     id: 1,
     category: 'Producto',
     title: 'Ruli, el asistente de Pro',
@@ -9,7 +20,6 @@ const articles = [
       'Responde sobre los números de tu campo y te propone registros que tú confirmas. Exclusivo de Ruralit Pro, hoy en beta cerrada.',
     date: 'Noviembre 2026',
     readTime: '3 min',
-    featured: true,
     link: '/novedades/ruli-el-asistente',
   },
   {
@@ -32,19 +42,14 @@ const articles = [
     readTime: '5 min',
     link: '/novedades/organiza-los-gastos',
   },
-  {
-    id: 4,
-    category: 'Mejora',
-    title: 'Facturas en PDF, sin tipearlas',
-    excerpt:
-      'Sube una factura en PDF y Ruralit propone fecha, monto, moneda, proveedor y categoría. Revisas todo antes de guardar.',
-    date: 'Marzo 2026',
-    readTime: '4 min',
-    link: '/novedades/lectura-automatica',
-  },
 ];
 
 const articleIcons = {
+  5: (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+    </svg>
+  ),
   1: (
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
       <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
@@ -58,11 +63,6 @@ const articleIcons = {
   3: (
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
       <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.166 1.403-.352 1.403-1.1V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z" />
-    </svg>
-  ),
-  4: (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
     </svg>
   ),
 };
