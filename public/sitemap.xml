@@ -37,6 +37,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.ruralit.blog/novedades/chats-del-equipo</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.ruralit.blog/novedades/actividad-del-equipo</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.ruralit.blog/novedades/motor-impositivo</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>

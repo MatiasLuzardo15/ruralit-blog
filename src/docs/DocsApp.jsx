@@ -58,11 +58,14 @@ export default function DocsApp() {
     setSearchOpen(true);
   }, []);
 
-  // Una ruta que no existe vuelve al tema (si existe) o a la portada.
+  // Una ruta que no existe vuelve al tema (si existe) o a la portada. Una ruta
+  // real con barra final (`/docs/stock/`) queda en su forma canónica, sin barra.
   useEffect(() => {
+    const { pathname, search, hash } = window.location;
     if (categoryId && !category) navigate(`${DOCS_BASE}/`, { replace: true });
     else if (category && slug && !article) navigate(categoryHref(category.id), { replace: true });
-  }, [categoryId, category, slug, article]);
+    else if (category && pathname.endsWith('/')) navigate(`${pathname.replace(/\/+$/, '')}${search}${hash}`, { replace: true });
+  }, [categoryId, category, slug, article, location.pathname]);
 
   // `/docs/?q=texto` abre el buscador ya escrito.
   useEffect(() => {
