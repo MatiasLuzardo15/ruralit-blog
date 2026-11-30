@@ -22,7 +22,7 @@ Para proyectos como *"Lote de Vientres"* o *"Engorde"*, el sistema se enfoca en 
 
 - **Carga de Gastos:** Cada insumo, vacuna o pastoreo registrado dentro del proyecto aumenta el **Capital Invertido**.
 - **Carga de Ingresos:** Cada venta relacionada (ej: venta de lana, venta de novillos) se suma al **Total Recuperado**.
-- **Progreso de Recuperación:** Verás un porcentaje dinámico. El sistema te avisará: *"Después de recuperar la inversión empezás a ganar"*.
+- **Progreso de Recuperación:** Verás un porcentaje dinámico. El sistema te avisará: *"Después de recuperar la inversión empiezas a ganar"*.
 - **Indicador de Recuperación:** Visualiza en tiempo real cuánto falta (en moneda dura) para llegar al punto de equilibrio.
 
 ---

@@ -47,13 +47,13 @@ Lleva el control de tus recursos (ganado, cultivos, leche, insumos, maquinaria) 
 3. Escribe el **nombre** (ej: `Terneros`, `Maíz`, `Leche`).
 4. Elige el **tipo** (ganado, cultivo, leche, insumo, maquinaria...).
 5. Elige la **unidad** (cabezas, hectáreas, kg, litros, bolsas...).
-6. Si querés arrancar con una cantidad, poné el **stock inicial** y una **nota** opcional.
-7. **Guardá**. El recurso queda creado y ya figura en la tabla.
+6. Si quieres empezar con una cantidad, pon el **stock inicial** y una **nota** opcional.
+7. **Guarda**. El recurso queda creado y ya figura en la tabla.
 
 ### Registrar un movimiento en un recurso existente:
-1. En la tabla, buscá el recurso (filtro por nombre/tipo o el buscador).
-2. Tocá el recurso → **Registrar movimiento** (o sumar/quitar).
-3. Elegí la **operación**:
+1. En la tabla, busca el recurso (filtro por nombre/tipo o el buscador).
+2. Toca el recurso → **Registrar movimiento** (o sumar/quitar).
+3. Elige la **operación**:
    - **Stock inicial** — lo que tenías al arrancar.
    - **Compra** — entrada por compra.
    - **Producción** — entrada de lo que produciste.
@@ -61,15 +61,15 @@ Lleva el control de tus recursos (ganado, cultivos, leche, insumos, maquinaria) 
    - **Consumo** — salida por uso/consumo.
    - **Pérdida** — salida por mortandad/merma.
    - **Sumar/Quitar** — ajuste de stock.
-4. Ingresá la **cantidad** y la **fecha**.
-5. Agregá una **nota** si querés (ej: `venta a frigorífico X`).
-6. **Guardá**. El stock se recalcula solo (entradas − salidas).
+4. Ingresa la **cantidad** y la **fecha**.
+5. Agrega una **nota** si quieres (ej: `venta a frigorífico X`).
+6. **Guarda**. El stock se recalcula solo (entradas − salidas).
 
 ### Forma rápida (lenguaje natural):
-En la caja de texto podés escribir algo como `vendí 5 terneros` o `compré 20 bolsas de semilla` y el sistema detecta el recurso, la operación y la cantidad automáticamente; solo confirmás.
+En la caja de texto puedes escribir algo como `vendí 5 terneros` o `compré 20 bolsas de semilla` y el sistema detecta el recurso, la operación y la cantidad automáticamente; solo confirmas.
 
 ### Editar o borrar:
-- Tocá un movimiento en la lista → **editar** o **eliminar**. Borrar no borra el recurso, solo anula ese movimiento.
+- Toca un movimiento en la lista → **editar** o **eliminar**. Borrar no borra el recurso, solo anula ese movimiento.
 
 ---
 
