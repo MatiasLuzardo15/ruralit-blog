@@ -28,16 +28,51 @@ const NAV = [
 
 const logo = `<a href="/" class="site-logo" aria-label="Ruralit, ir al inicio">ruralit<span class="site-logo__dot" aria-hidden="true">.</span></a>`;
 
+/* Popover de Ayuda (solo escritorio): por dónde empezar, las guías de cada sección
+   con su ícono de la app, y abajo lo último y la solución de problemas. */
+const HELP_START = [
+  { href: '/docs/', title: 'Centro de ayuda', detail: 'Guías paso a paso de cada sección' },
+  { href: '/docs/primeros-pasos', title: 'Primeros pasos', detail: 'Crea tu cuenta y configura tu campo' },
+  { href: '/faq/', title: 'Preguntas frecuentes', detail: 'Planes, instalación, seguridad y Ruli' },
+  { href: '/manual/', title: 'Manual de uso', detail: 'Lo básico, en el orden de la app' },
+];
+const HELP_SECTIONS = [
+  ['animales', 'Animales'], ['potreros', 'Potreros'], ['insumos', 'Insumos'], ['tareas', 'Tareas'],
+  ['actividad', 'Actividad'], ['balances', 'Balances'], ['agricultura', 'Agricultura'], ['equipo', 'Equipo'],
+];
+
+function helpPopover() {
+  const start = HELP_START.map(({ href, title, detail }) =>
+    `<a class="nav-pop__start" href="${href}"><span class="nav-pop__start-title">${title}</span><span class="nav-pop__start-detail">${detail}</span></a>`).join('');
+  const sections = HELP_SECTIONS.map(([id, label]) =>
+    `<a class="nav-pop__section" href="/docs/${id}">${badge(id, 'sm')}<span>${label}</span></a>`).join('');
+  return `<div class="nav-pop__panel" id="nav-pop-ayuda" data-nav-pop-panel>
+      <div class="nav-pop__grid">
+        <div><p class="nav-pop__label">Para empezar</p>${start}</div>
+        <div><p class="nav-pop__label">Guías por sección</p><div class="nav-pop__sections">${sections}</div></div>
+      </div>
+      <div class="nav-pop__foot">
+        <a href="/novedades/rodeo-y-ganaderia.html"><span class="nav-pop__face">${ruliFace()}</span>Lo nuevo: tu rodeo por categoría. <span class="nav-pop__more">Lee la novedad ${icon('flecha')}</span></a>
+        <a href="/docs/ayuda">¿Algo no funciona? <span class="nav-pop__more">Solución de problemas ${icon('flecha')}</span></a>
+      </div>
+    </div>`;
+}
+
 function header(pagePath) {
-  const links = NAV.map(({ href, label, match }) => {
-    const current = match && pagePath.startsWith(match) ? ' aria-current="page"' : '';
-    return `<a href="${href}"${current}>${label}</a>`;
+  const currentOf = match => (match && pagePath.startsWith(match) ? ' aria-current="page"' : '');
+  const links = NAV.map(({ href, label, match }) => `<a href="${href}"${currentOf(match)}>${label}</a>`).join('');
+  const desktopLinks = NAV.map(({ href, label, match }) => {
+    if (href !== '/docs/') return `<a href="${href}"${currentOf(match)}>${label}</a>`;
+    return `<div class="nav-pop" data-nav-pop>
+      <a href="${href}"${currentOf(match)} aria-haspopup="true" aria-expanded="false" aria-controls="nav-pop-ayuda" data-nav-pop-trigger>${label}${icon('abajo', 'icon nav-pop__chevron')}</a>
+      ${helpPopover()}
+    </div>`;
   }).join('');
   return `<a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="site-header" data-site-header>
   <div class="site-header__inner">
     ${logo}
-    <nav class="site-nav" aria-label="Principal">${links}</nav>
+    <nav class="site-nav" aria-label="Principal">${desktopLinks}</nav>
     <div class="site-header__actions">
       <a class="btn btn--quiet" href="${LOGIN}">Iniciar sesión</a>
       <a class="btn btn--primary" href="${SIGNUP}">Crear cuenta</a>
@@ -69,6 +104,24 @@ function header(pagePath) {
   m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } });
   var onScroll = function () { h.classList.toggle('is-scrolled', window.scrollY > 8); };
+  // Popover de Ayuda: se abre al apoyar el cursor o al llegar con el teclado, y se cierra con Escape.
+  var p = h.querySelector('[data-nav-pop]');
+  if (p) {
+    var t = p.querySelector('[data-nav-pop-trigger]');
+    var timer;
+    var show = function (open) {
+      clearTimeout(timer);
+      p.classList.toggle('is-open', open);
+      t.setAttribute('aria-expanded', String(open));
+    };
+    var later = function (open, ms) { clearTimeout(timer); timer = setTimeout(function () { show(open); }, ms); };
+    p.addEventListener('mouseenter', function () { later(true, 80); });
+    p.addEventListener('mouseleave', function () { later(false, 160); });
+    p.addEventListener('focusin', function () { show(true); });
+    p.addEventListener('focusout', function (e) { if (!p.contains(e.relatedTarget)) show(false); });
+    p.addEventListener('keydown', function (e) { if (e.key === 'Escape' && p.classList.contains('is-open')) { show(false); t.focus(); } });
+    p.addEventListener('click', function (e) { if (e.target.closest('[data-nav-pop-panel] a')) show(false); });
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 })();
