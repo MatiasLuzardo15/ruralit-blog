@@ -11,7 +11,7 @@ import { shortcutLabel } from './components/platform.js';
 const SITE_URL = 'https://www.ruralit.blog';
 const HOME_TITLE = 'Documentación de Ruralit | Centro de ayuda';
 const HOME_DESCRIPTION =
-  'Guías paso a paso para usar Ruralit: registro rápido y por voz, movimientos, stock, balances, proyectos, reportes, equipo, impuestos y seguridad.';
+  'Guías paso a paso para usar Ruralit: Nuevo dato, Actividad, animales, potreros, insumos, tareas, balances, proyectos, equipo, impuestos, seguridad y Ruli, el asistente de Pro.';
 
 const isTypingTarget = target => {
   if (!target) return false;
@@ -59,7 +59,7 @@ export default function DocsApp() {
   }, []);
 
   // Una ruta que no existe vuelve al tema (si existe) o a la portada. Una ruta
-  // real con barra final (`/docs/stock/`) queda en su forma canónica, sin barra.
+  // real con barra final (`/docs/insumos/`) queda en su forma canónica, sin barra.
   useEffect(() => {
     const { pathname, search, hash } = window.location;
     if (categoryId && !category) navigate(`${DOCS_BASE}/`, { replace: true });
@@ -149,7 +149,7 @@ export default function DocsApp() {
       )}
 
       {isHome ? (
-        <main className="dx-home">{page}</main>
+        <div className="dx-home">{page}</div>
       ) : (
         <div className="dx-notebook">
           <aside className="dx-spine">
@@ -161,7 +161,7 @@ export default function DocsApp() {
               <DocsIndex categoryId={category?.id} slug={article?.slug} toc={toc} />
             </div>
           </aside>
-          <main className="dx-page-main">{page}</main>
+          <div className="dx-page-main">{page}</div>
         </div>
       )}
 

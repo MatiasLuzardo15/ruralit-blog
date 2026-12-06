@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manual de gestión rural y agropecuaria | Ruralit</title>
-    <meta name="description" content="Manual de Ruralit: registra movimientos, controla el stock, lee los balances, sigue proyectos, arma reportes PDF, invita a tu equipo y conoce a Ruli.">
+    <title>Manual de uso | Ruralit</title>
+    <meta name="description" content="Manual de Ruralit: animales, potreros y mapa, insumos, tareas, actividad, balances, equipo y Ruli, sección por sección.">
     <meta name="robots" content="index, follow, max-snippet:160, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://www.ruralit.blog/manual/">
     <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
@@ -19,16 +19,16 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ruralit">
     <meta property="og:locale" content="es_UY">
-    <meta property="og:title" content="Manual de gestión rural y agropecuaria | Ruralit">
-    <meta property="og:description" content="Guía por secciones: Inicio, Movimientos, Stock, Balances, Proyectos, Reportes, equipo, Ruli y Ajustes.">
+    <meta property="og:title" content="Manual de uso | Ruralit">
+    <meta property="og:description" content="Guía por secciones: Animales, Potreros y mapa, Insumos, Tareas, Actividad, Balances, Equipo, Ruli y cómo instalar Ruralit en el celular.">
     <meta property="og:url" content="https://www.ruralit.blog/manual/">
     <meta property="og:image" content="https://www.ruralit.blog/og-image.png">
-    <meta property="og:image:alt" content="Panel de balances y gestión financiera de Ruralit">
+    <meta property="og:image:alt" content="Ruralit, la libreta del campo">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Manual de gestión rural y agropecuaria | Ruralit">
-    <meta name="twitter:description" content="Guía por secciones: Inicio, Movimientos, Stock, Balances, Proyectos, Reportes, equipo, Ruli y Ajustes.">
+    <meta name="twitter:title" content="Manual de uso | Ruralit">
+    <meta name="twitter:description" content="Guía por secciones: Animales, Potreros y mapa, Insumos, Tareas, Actividad, Balances, Equipo, Ruli y cómo instalar Ruralit en el celular.">
     <meta name="twitter:image" content="https://www.ruralit.blog/og-image.png">
 
     <!-- Structured data: BreadcrumbList -->
@@ -43,186 +43,121 @@
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
-    <nav id="navbar">
-        <a href="/" class="nav-logo"><img src="/z.svg" alt="Ruralit" /></a>
-        <div class="nav-links">
-            <a href="/#soluciones">Explora</a>
-            <a href="/#como">Cómo funciona</a>
-            <a href="/planes/">Planes</a>
-            <a href="/novedades/">Novedades</a>
-            <a href="/docs/">Ayuda</a>
-            <a href="/#casos">Casos</a>
+    <!--site:header-->
+
+    <main id="contenido">
+      <header class="page-head">
+        <div class="page-head__inner">
+          <div>
+            <nav class="page-breadcrumb" aria-label="Ruta">
+              <a href="/">Inicio</a>
+              <span class="breadcrumb-sep" aria-hidden="true">›</span>
+              <span aria-current="page">Manual</span>
+            </nav>
+            <h1>Manual de uso</h1>
+            <p class="lead">Lo básico de Ruralit, sección por sección, en el mismo orden que la navegación de la app.</p>
+          </div>
+          <!--ruli:libreta-->
         </div>
-        <div class="nav-cta">
-            <a href="https://ruralit.site/login" class="btn-outline">Iniciar sesión</a>
-            <a href="https://ruralit.site/signup" class="btn-primary">Crear cuenta</a>
+      </header>
+
+      <div class="page-body inner-page-content">
+        <div class="callout">
+          <div class="callout-label">Más detalle</div>
+          <p>Las guías paso a paso, con buscador, están en el <a href="/docs/">centro de ayuda</a>.</p>
         </div>
-<button class="hamburger" onclick="var m=document.getElementById('mobileMenu');m.classList.toggle('open');this.classList.toggle('active');this.setAttribute('aria-expanded',m.classList.contains('open'))" aria-label="Menú" aria-expanded="false">
-            <span></span><span></span><span></span>
-        </button>
-    </nav>
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="/#soluciones">Explora</a>
-        <a href="/#como">Cómo funciona</a>
-        <a href="/planes/">Planes</a>
-        <a href="/novedades/">Novedades</a>
-        <a href="/docs/">Ayuda</a>
-        <a href="/#casos">Casos</a>
-        <a href="https://ruralit.site/login" class="btn-outline">Iniciar sesión</a>
-        <a href="https://ruralit.site/signup" class="btn-primary">Crear cuenta</a>
-    </div>
 
-    <div class="inner-page">
-        <div class="container">
-            <div class="inner-page-content">
-                <div class="page-breadcrumb">
-                    <a href="/">Inicio</a>
-                    <span class="breadcrumb-sep">›</span>
-                    <span>Manual</span>
-                </div>
-                <h1 class="font-cooper">Manual de usuario</h1>
+        <h2>Antes de empezar</h2>
+        <p>Ruralit se usa desde el navegador, en el celular o en la computadora. En el celular puedes agregarla a la pantalla de inicio y abrirla como una app. Necesita conexión a internet. <a href="/docs/primeros-pasos/ruralit-en-el-celular">Ruralit en el celular</a>.</p>
+        <p>Cada establecimiento tiene sus propios animales, potreros, insumos, tareas y equipo. Cambias de uno a otro desde el selector.</p>
 
-                <div class="callout">
-                    <div class="callout-label">Documentación completa</div>
-                    <p>Este manual resume lo básico, sección por sección. Las guías completas, con buscador, están en la <a href="/docs/" style="color: var(--dark); font-weight: 600; text-decoration: underline;">documentación de Ruralit</a>.</p>
-                </div>
+        <hr>
 
-                <div class="card-surface fade-up">
-                    <p>Ruralit es la libreta del campo: gestiona un establecimiento junto con su equipo. La app se organiza en las mismas secciones que ves en la navegación: <strong>Inicio</strong>, <strong>Movimientos</strong>, <strong>Stock</strong>, <strong>Balances</strong>, <strong>Reportes</strong> y <strong>Ajustes</strong>. Los proyectos no tienen sección propia: se eligen en el registro y se siguen en Balances.</p>
-                    <p>Funciona en la app para Android y como aplicación web en el navegador, también en iPhone. Necesita conexión a internet.</p>
+        <h2>1. Asistente: Ruli</h2>
+        <p>En Asistente le preguntas a Ruli con tus palabras, por ejemplo «¿cuántos animales hay en el potrero 3?». Si le pides registrar algo, te muestra lo que entendió y se guarda solo cuando lo confirmas. Ruli trabaja con el campo activo y con los permisos de tu rol.</p>
+        <p>También puedes hablarle por WhatsApp: le escribes o le mandas un audio desde tu número verificado. Ruli es parte de Pro. <a href="/docs/ruli/que-es-ruli">Qué es Ruli</a>.</p>
 
-                    <hr>
+        <hr>
 
-                    <h2>1. Inicio: registrar el día a día</h2>
-                    <p>En Inicio cuentas qué pasó con una frase y Ruralit arma el registro.</p>
-                    <div class="callout">
-                        <div class="callout-label">Registro rápido</div>
-                        <ol>
-                            <li>Escribe o dicta la frase, por ejemplo <code>vendí 12 terneros por 8500 dólares</code>.</li>
-                            <li>Si quieres, elige antes un atajo: venta, gasto o stock.</li>
-                            <li>Revisa la vista previa. Si falta un dato, Ruralit te lo pide.</li>
-                            <li>Confirma para guardar.</li>
-                        </ol>
-                    </div>
-                    <p>Para cargar con todos los campos, usa el formulario de registro: monto, moneda, categoría, fecha, impuestos y nota. También puedes importar una planilla de Excel o CSV o una factura en PDF. <a href="/docs/registrar/registro-rapido">Ver guía de registro</a>.</p>
+        <h2>2. Actividad</h2>
+        <p>Reúne lo que registra todo el equipo, del más reciente al más antiguo. Filtra por tipo de registro o por potrero para ver qué pasó mientras no estabas. <a href="/docs/actividad/el-historial">Cómo funciona Actividad</a>.</p>
 
-                    <hr>
+        <hr>
 
-                    <h2>2. Movimientos</h2>
-                    <ul>
-                        <li><strong>Historial:</strong> reúne ingresos y gastos con sus fechas, monedas, categorías, impuestos y notas.</li>
-                        <li><strong>Buscar y filtrar:</strong> por texto, tipo, categoría, moneda y período. Los totales se muestran separados por moneda.</li>
-                        <li><strong>Corregir:</strong> con permiso de edición, toca un movimiento para editarlo o eliminarlo. Un período cerrado no se puede modificar hasta reabrirlo.</li>
-                        <li><strong>Exportar:</strong> prepara un CSV o un PDF con el resultado filtrado.</li>
-                    </ul>
+        <h2>3. Balances</h2>
+        <ul>
+          <li><strong>Ingresos y gastos</strong> del establecimiento, con cada moneda por separado.</li>
+          <li><strong>Período:</strong> ejercicio de julio a junio o año calendario.</li>
+          <li><strong>Indicadores ganaderos:</strong> resultado por hectárea y por cabeza, mortandad, procreo y kilos vendidos.</li>
+          <li><strong>PDF:</strong> descarga el balance para compartirlo.</li>
+        </ul>
+        <p><a href="/docs/balances/leer-el-balance">Leer el balance</a> · <a href="/docs/animales/indicadores-ganaderos">Indicadores ganaderos</a>.</p>
 
-                    <hr>
+        <hr>
 
-                    <h2>3. Stock</h2>
-                    <p>Controla animales, cultivos, insumos, maquinaria y otros recursos con su unidad base y su stock mínimo.</p>
-                    <ol>
-                        <li>Crea el recurso con nombre, tipo, unidad, cantidad inicial, valor y mínimo.</li>
-                        <li>Registra cada movimiento: compra, venta, producción, consumo o pérdida. El saldo se actualiza solo.</li>
-                        <li>Si contaste lo que hay, usa <strong>Fijar stock</strong> para ajustar el saldo al total real.</li>
-                    </ol>
-                    <p>Cuando el saldo llega al mínimo o está cerca, el recurso pasa a estado <strong>Bajo</strong>. En Pro también llega un correo cuando cruza su mínimo. <a href="/docs/stock/que-es-el-stock">Ver guía de Stock</a>.</p>
-                    <p><strong>Ganadería:</strong> si tu campo es ganadero, lleva el rodeo por categoría, con kilos y cambios de categoría, y mira sus indicadores en Balances. <a href="/docs/ganaderia/arma-tu-rodeo">Arma tu rodeo</a> · <a href="/docs/ganaderia/cambiar-de-categoria">Cambiar de categoría</a> · <a href="/docs/ganaderia/indicadores-ganaderos">Indicadores ganaderos</a>.</p>
+        <h2>4. Potreros</h2>
+        <ul>
+          <li><strong>Lista:</strong> qué potrero está ocupado hoy, con cuántos animales, y cuál descansa.</li>
+          <li><strong>Rotación:</strong> el recorrido de los animales por los potreros.</li>
+          <li><strong>Métricas:</strong> la carga de cada potrero en UG/ha.</li>
+          <li><strong>Mapa (Pro):</strong> tus potreros dibujados, con capas de cultivos, agua e instalaciones y el límite del campo.</li>
+        </ul>
+        <p>Desde cada potrero registras la siembra y la cosecha.</p>
 
-                    <hr>
+        <hr>
 
-                    <h2>4. Balances</h2>
-                    <ul>
-                        <li><strong>Período:</strong> mes, trimestre o año. La vista anual puede leerse por año civil o por ejercicio.</li>
-                        <li><strong>Indicadores:</strong> ingresos, gastos, resultado neto y márgenes, con cada moneda por separado.</li>
-                        <li><strong>Detalle:</strong> los gráficos y las categorías se abren para ver qué registros los componen.</li>
-                        <li><strong>Cierre del ejercicio:</strong> en la vista anual, durante los últimos tres días del ejercicio. Un ejercicio cerrado no se puede modificar; se reabre indicando un motivo.</li>
-                    </ul>
+        <h2>5. Tareas</h2>
+        <ol>
+          <li>Crea la tarea con fecha, potrero y responsable.</li>
+          <li>Síguela en lista, en tablero o en calendario.</li>
+          <li>Comparte la orden de trabajo. «Enviar por WhatsApp» abre tu WhatsApp con el texto listo; Ruralit no envía mensajes por su cuenta.</li>
+        </ol>
 
-                    <hr>
+        <hr>
 
-                    <h2>5. Proyectos</h2>
-                    <p>Un proyecto separa un trabajo o una inversión del resto del campo. No es una sección propia: en el registro de un ingreso o un gasto, enciende la opción <strong>Proyecto</strong> y elige uno o crea uno con <strong>Nuevo proyecto</strong>. Al crearlo respondes <strong>¿Para qué es?</strong>:</p>
-                    <ul>
-                        <li><strong>Saber cuánto deja una actividad:</strong> ingresos, gastos y resultado de un lote, una campaña o un trabajo.</li>
-                        <li><strong>Recuperar lo que invertí:</strong> cuánto falta para recuperar una compra o un gasto importante.</li>
-                        <li><strong>Ahorrar para una meta:</strong> aportes hasta llegar a un objetivo.</li>
-                        <li><strong>Seguir un activo o una mejora:</strong> costos, estado y evolución de un bien.</li>
-                    </ul>
-                    <p>El seguimiento está en <strong>Balances › Proyectos</strong>: la tarjeta muestra los proyectos activos y cada uno se abre en una hoja con su cifra principal, su evolución, sus movimientos y notas, y su stock. Desde ahí agregas notas y movimientos de stock propios, generas su PDF y lo finalizas o reabres. <a href="/docs/proyectos/que-es-un-proyecto">Ver guía de Proyectos</a>.</p>
+        <h2>6. Animales</h2>
+        <p>El rodeo por categoría: vacunos y ovinos, con su total. Registra nacimientos, mortandad, destete, consumo, recuentos y cambios de categoría, con kilos cuando los tengas. Con «Ubicar animales» y «Cambio de potrero» sabes dónde está cada lote.</p>
+        <p><a href="/docs/animales/arma-tu-rodeo">Arma tu rodeo</a> · <a href="/docs/animales/cambiar-de-categoria">Cambiar de categoría</a>.</p>
 
-                    <hr>
+        <hr>
 
-                    <h2>6. Reportes</h2>
-                    <p>En Pro, Reportes prepara informes financieros, de stock, de proyectos y de ejercicios cerrados, sin alterar los datos originales. Cada PDF incluye todas las filas de su filtro y su período; si la lectura queda incompleta, la exportación se rechaza. <a href="/docs/reportes/tipos-de-reporte">Ver guía de Reportes</a>.</p>
+        <h2>7. Insumos</h2>
+        <p>El stock del galpón: gasoil, semillas, fertilizantes, ración y lo que uses. Anota cada ingreso y cada uso, y el saldo se actualiza solo. Cuando cuentas lo que hay, el recuento deja el saldo exacto.</p>
 
-                    <hr>
+        <hr>
 
-                    <h2>7. Equipo</h2>
-                    <p>Invita a tu familia, socios, encargado o contador desde <strong>Ajustes › Equipo</strong>, por correo o con un enlace. Cada persona entra con su cuenta.</p>
-                    <ul>
-                        <li><strong>Solo ver:</strong> consulta, sin registrar ni modificar.</li>
-                        <li><strong>Colaborador:</strong> carga y modifica información.</li>
-                        <li><strong>Encargado:</strong> administra el establecimiento y las personas. Solo el dueño asigna este rol.</li>
-                    </ul>
-                    <p>El chat del equipo tiene cifrado de extremo a extremo y está en todos los planes. En Pro, el panel de actividad muestra los cambios del equipo y permite revertirlos. <a href="/docs/equipo/roles-y-permisos">Ver roles y permisos</a>.</p>
+        <h2>8. Equipo</h2>
+        <p>Invita a tu familia, socios, encargado o contador por correo, con un enlace o por WhatsApp. Cada persona entra con su cuenta.</p>
+        <ul>
+          <li><strong>Encargado:</strong> administra el establecimiento y las personas.</li>
+          <li><strong>Colaborador:</strong> carga y corrige los datos del día.</li>
+          <li><strong>Solo ver:</strong> consulta, sin registrar ni modificar.</li>
+          <li><strong>Sin finanzas:</strong> trabaja en todo, menos en el dinero.</li>
+        </ul>
+        <p>El chat del equipo tiene cifrado de extremo a extremo. <a href="/docs/equipo/roles-y-permisos">Roles y permisos</a>.</p>
 
-                    <hr>
+        <hr>
 
-                    <h2>8. Ruli, el asistente (Pro)</h2>
-                    <p>Ruli es exclusivo de Ruralit Pro y hoy está en beta cerrada. Cuando está activo en tu campo, Inicio pasa a ser su chat: le escribes o le envías un audio, responde sobre tus movimientos, balances, stock y proyectos, y te propone registros. Nada se guarda sin tu confirmación, y trabaja solo con el campo activo y con los permisos de tu rol. <a href="/docs/ruli/que-es-ruli">Ver guía de Ruli</a>.</p>
+        <h2>Seguridad</h2>
+        <p>Protege tu cuenta con verificación en dos pasos y bloquea la app con un PIN en cada dispositivo. <a href="/docs/seguridad/verificacion-en-dos-pasos">Verificación en dos pasos</a> · <a href="/docs/seguridad/bloqueo-con-pin">Bloqueo con PIN</a>.</p>
 
-                    <hr>
+        <aside class="help-card" aria-labelledby="ayuda-titulo">
+          <!--ruli:responde-->
+          <div>
+            <h2 id="ayuda-titulo">¿Tienes una consulta?</h2>
+            <p>Escríbenos y te respondemos por correo.</p>
+            <a class="btn btn--primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=matiasluzardevv@gmail.com" target="_blank" rel="noopener">Escribir a soporte</a>
+          </div>
+        </aside>
+      </div>
+    </main>
 
-                    <h2>9. Ajustes y seguridad</h2>
-                    <ul>
-                        <li><strong>Establecimiento:</strong> Equipo, Monedas, Categorías de ingresos, Categorías de gastos, Impuestos y Período contable y archivo, según tu acceso.</li>
-                        <li><strong>Cuenta:</strong> Datos del perfil, Notificaciones, Apariencia y preferencias, y Plan y suscripción.</li>
-                        <li><strong>Seguridad:</strong> verificación en dos pasos para tu cuenta y PIN para bloquear la app en cada dispositivo.</li>
-                    </ul>
-
-                    <hr>
-
-                    <div style="text-align: center; margin-top: 2rem;">
-                        <p>¿Consultas?</p>
-                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=matiasluzardevv@gmail.com" target="_blank"
-                            class="btn-primary" style="display: inline-flex; align-items: center; gap: 8px;">
-                            Escríbenos a Soporte
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        <div class="container">
-            <div class="footer-simple">
-                <a href="/" class="nav-logo">ruralit<span class="logo-dot">.</span></a>
-                <a href="/" class="footer-back">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
-                    Volver al inicio
-                </a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-up').forEach(function(el) { observer.observe(el); });
-    </script>
+    <!--site:footer-->
 </body>
 
 </html>

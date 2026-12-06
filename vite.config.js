@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'fs';
 import { dirname, resolve } from 'path';
 
+import { renderPartials } from './src/site/partials.js';
 import { DOC_ARTICLES, DOC_CATEGORIES, DOCS_BASE, categoryHref, docHref } from './src/docs/content/index.js';
 
 const SITE_URL = 'https://www.ruralit.blog';
@@ -137,6 +138,19 @@ const docsPages = () => {
   };
 };
 
+/**
+ * Cabecera, pie, ilustraciones y poses de Ruli: cada página escribe un
+ * marcador (<!--site:header-->, <!--ill:heroLandscape-->, <!--ruli:saludo-->…)
+ * y aquí se reemplaza por HTML y SVG estáticos (src/site/partials.js).
+ */
+const sitePartials = () => ({
+  name: 'site-partials',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html, ctx) => renderPartials(html, ctx.path ?? '/'),
+  },
+});
+
 const PAGES = {
   main: resolve(__dirname, 'index.html'),
   notFound: resolve(__dirname, '404.html'),
@@ -161,7 +175,7 @@ const PAGES = {
 };
 
 export default defineConfig({
-  plugins: [react(), docsPages()],
+  plugins: [sitePartials(), react(), docsPages()],
   appType: 'mpa',
   build: {
     rollupOptions: {

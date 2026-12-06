@@ -8,6 +8,7 @@ import { formatDocDate } from '../content/text.js';
 import { Link } from '../router.jsx';
 import { DocContent } from './DocBlocks.jsx';
 import { shortcutLabel } from './platform.js';
+import { RULI_POSES } from '../../site/ruli.js';
 
 const SUPPORT_EMAIL = 'matiasluzardevv@gmail.com';
 
@@ -15,11 +16,11 @@ export const supportHref = subject =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${SUPPORT_EMAIL}&su=${encodeURIComponent(subject)}`;
 
 /** Frases de ejemplo: el buscador se usa como el cuadro «¿Qué pasó hoy?» de la app. */
-const SEARCH_EXAMPLES = ['dictar un gasto', 'stock mínimo', 'ejercicio agrícola', 'invitar al contador', 'IVA', 'importar Excel'];
+const SEARCH_EXAMPLES = ['armar el rodeo', 'cambio de potrero', 'stock mínimo', 'orden de trabajo', 'invitar al contador', 'importar Excel'];
 
 const articleCount = count => `${count} ${count === 1 ? 'artículo' : 'artículos'}`;
 
-/** Una hoja del cuaderno, con la pestaña del tema asomando arriba. */
+/** La hoja de una página, con el tema arriba del título. */
 function Sheet({ tab, children, className = '' }) {
   return (
     <div className={`dx-sheet ${className}`}>
@@ -57,71 +58,86 @@ export function DocsHome({ openSearch }) {
   const firstSteps = DOC_STARTING_POINTS.map(getArticleByKey).filter(Boolean);
 
   return (
-    <div className="dx-notebook is-home">
-      <header className="dx-cover">
-        <div className="dx-cover-sticky">
-          <p className="dx-cover-mark"><span className="dx-wordmark">ruralit<span>.</span></span> Cuaderno de ayuda</p>
-          <h1 className="dx-cover-title">Cómo usar Ruralit, sección por sección.</h1>
-          <p className="dx-cover-lead">
-            Cuéntanos qué quieres hacer, como cuando anotas algo en la app, y te llevamos a la guía que lo explica.
-          </p>
+    <div className="dx-home-page">
+      <header className="dx-hero">
+        <div className="dx-hero-inner">
+          <div className="dx-hero-copy">
+            <p className="dx-kicker">Centro de ayuda</p>
+            <h1 className="dx-hero-title">Cómo usar Ruralit, sección por sección.</h1>
+            <p className="dx-hero-lead">
+              Cuéntanos qué quieres hacer, como cuando anotas algo en la app, y te llevamos a la guía que lo explica.
+            </p>
 
-          <button type="button" onClick={() => openSearch()} className="dx-ask">
-            <span className="dx-ask-prompt">¿Qué quieres hacer?</span>
-            <span className="dx-ask-line">
-              <Search size={18} strokeWidth={1.75} aria-hidden="true" />
-              <span>Ej.: cerrar el ejercicio</span>
-              <kbd aria-hidden="true">{shortcutLabel()}</kbd>
-            </span>
-          </button>
+            <button type="button" onClick={() => openSearch()} className="dx-ask">
+              <span className="dx-ask-prompt">¿Qué quieres hacer?</span>
+              <span className="dx-ask-line">
+                <Search size={18} strokeWidth={1.75} aria-hidden="true" />
+                <span>Ej.: cerrar el ejercicio</span>
+                <kbd aria-hidden="true">{shortcutLabel()}</kbd>
+              </span>
+            </button>
 
-          <div className="dx-ask-examples" aria-label="Búsquedas de ejemplo">
-            {SEARCH_EXAMPLES.map(example => (
-              <button key={example} type="button" onClick={() => openSearch(example)}>{example}</button>
-            ))}
+            <div className="dx-ask-examples" aria-label="Búsquedas de ejemplo">
+              {SEARCH_EXAMPLES.map(example => (
+                <button key={example} type="button" onClick={() => openSearch(example)}>{example}</button>
+              ))}
+            </div>
           </div>
-
-          <p className="dx-cover-meta">
-            {DOC_ARTICLES.length} artículos en {DOC_CATEGORIES.length} temas, revisados contra la app
-            {latest && <> el {formatDocDate(latest)}</>}.
-          </p>
+          <div className="dx-hero-ruli" aria-hidden="true" dangerouslySetInnerHTML={{ __html: RULI_POSES.libreta('') }} />
         </div>
       </header>
 
-      <Sheet className="is-index">
-        <section aria-labelledby="dx-first">
-          <h2 id="dx-first" className="dx-sheet-heading">Si es tu primera vez</h2>
-          <p className="dx-sheet-note">Léelas en este orden para configurar tu campo y hacer tus primeros registros.</p>
+      <div className="dx-home-body">
+        <section className="dx-start" aria-labelledby="dx-first">
+          <div className="dx-block-head">
+            <h2 id="dx-first" className="dx-block-title">Si es tu primera vez</h2>
+            <p className="dx-block-note">Léelas en este orden para configurar tu campo y hacer tus primeros registros.</p>
+          </div>
           <ol className="dx-first-steps">
             {firstSteps.map((article, index) => (
               <li key={docHref(article)}>
-                <span className="dx-first-num" aria-hidden="true">{index + 1}</span>
-                <Link href={docHref(article)}>{article.title}</Link>
+                <Link href={docHref(article)} className="dx-first-card">
+                  <span className="dx-first-num" aria-hidden="true">{index + 1}</span>
+                  <span className="dx-first-title">{article.title}</span>
+                  <ArrowRight size={16} aria-hidden="true" className="dx-first-arrow" />
+                </Link>
               </li>
             ))}
           </ol>
         </section>
 
-        <section aria-labelledby="dx-topics">
-          <h2 id="dx-topics" className="dx-sheet-heading">Índice</h2>
-          <ul className="dx-lines">
+        <section className="dx-topics" aria-labelledby="dx-topics">
+          <div className="dx-block-head">
+            <h2 id="dx-topics" className="dx-block-title">Temas</h2>
+            <p className="dx-block-note">
+              {DOC_ARTICLES.length} artículos en {DOC_CATEGORIES.length} temas, revisados contra la app
+              {latest && <> el {formatDocDate(latest)}</>}.
+            </p>
+          </div>
+          <ul className="dx-topic-grid">
             {DOC_CATEGORIES.map(category => (
-              <IndexLine
-                key={category.id}
-                href={categoryHref(category.id)}
-                title={category.title}
-                detail={category.description}
-                aside={articleCount(articlesOf(category.id).length)}
-              />
+              <li key={category.id}>
+                <Link href={categoryHref(category.id)} className="dx-topic-card">
+                  <span className="dx-topic-title">{category.title}</span>
+                  <span className="dx-topic-detail">{category.description}</span>
+                  <span className="dx-topic-count">{articleCount(articlesOf(category.id).length)}</span>
+                </Link>
+              </li>
             ))}
           </ul>
         </section>
 
-        <div className="dx-sheet-foot">
-          <p>¿Una duda rápida? Las <a href="/faq/" className="dx-link">preguntas frecuentes</a> la responden en una o dos frases.</p>
-          <p>¿No encuentras algo o no coincide con la app? <a href={supportHref('Documentación de Ruralit')} target="_blank" rel="noopener noreferrer" className="dx-link">Escríbenos</a> y te respondemos por correo.</p>
-        </div>
-      </Sheet>
+        <aside className="dx-help" aria-labelledby="dx-help-title">
+          <div className="dx-help-ruli" aria-hidden="true" dangerouslySetInnerHTML={{ __html: RULI_POSES.saludo('') }} />
+          <div>
+            <h2 id="dx-help-title" className="dx-help-title">¿No encuentras algo?</h2>
+            <p>
+              Las <a href="/faq/" className="dx-link">preguntas frecuentes</a> responden lo rápido en una o dos frases.
+              Si algo no coincide con la app, <a href={supportHref('Documentación de Ruralit')} target="_blank" rel="noopener noreferrer" className="dx-link">escríbenos</a> y te respondemos por correo.
+            </p>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

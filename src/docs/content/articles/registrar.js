@@ -1,144 +1,88 @@
-import { flow, h2, list, node, note, p, path, phrase, steps, table, tip, warn } from '../blocks.js';
+import { flow, h2, list, node, note, p, path, steps, table, tip, warn } from '../blocks.js';
 
-const UPDATED = '2026-10-05';
+const UPDATED = '2026-12-06';
 
 export const registrarArticles = [
   {
-    slug: 'registro-rapido',
+    slug: 'nuevo-dato',
     category: 'registrar',
-    title: 'El registro rápido: anota lo que pasó con una frase',
-    summary: 'Escribe como hablas en el campo y Ruralit arma el registro: tipo, monto, moneda, categoría y cantidad. Revisas la vista previa y confirmas.',
-    keywords: ['qué pasó hoy', 'anotar', 'escribir', 'frase', 'texto', 'smart input', 'inteligente', 'vista previa', 'deshacer', 'cargar rápido', 'lenguaje natural'],
+    title: 'Nuevo dato: todo lo que puedes registrar',
+    summary: 'Un solo lugar para cargar ingresos, gastos, insumos, animales, siembras, cosechas, tareas y proyectos, o para importar un archivo.',
+    keywords: ['registrar', 'cargar', 'nuevo dato', 'nuevo registro', 'botón +', 'más', 'agregar', 'anotar', 'alta', 'menú de registro'],
     updated: UPDATED,
-    related: ['registrar/dictado-por-voz', 'registrar/carga-detallada', 'stock/registrar-stock-con-una-frase', 'ruli/que-es-ruli'],
+    related: ['registrar/ingresos-y-gastos', 'ruli/que-es-ruli', 'importar/importar-desde-excel'],
     blocks: [
-      note('Si tu campo tiene a [Ruli](/docs/ruli/que-es-ruli), el asistente de Pro, Inicio muestra su chat en lugar de este cuadro. El menú **+** conserva las cargas manuales.'),
-      p('En **Inicio** está el cuadro de registro rápido: «Anota lo que pasó en tu establecimiento» en la computadora, «¿Qué pasó hoy?» en el celular. Escribes una frase con monto, moneda, concepto y, si corresponde, cantidad, y Ruralit la convierte en un registro listo para guardar.'),
-
-      h2('Cómo se usa'),
-      steps(
-        'Escribe la frase en el cuadro. Por ejemplo: `pago luz tambo 5400`.',
-        'Mientras escribes, debajo aparece la **vista previa** con lo que Ruralit entendió.',
-        'Si falta un dato, queda marcado. Complétalo desde la vista previa tocando el registro.',
-        'Toca el botón de enviar. El registro queda guardado y aparece primero en tus últimos movimientos.',
-      ),
-      phrase('Vendí 5 terneros a 600 dólares cada uno', [
-        ['Tipo', 'Ingreso'],
-        ['Monto', 'USD 3.000'],
-        ['Categoría', 'Venta de animales'],
-        ['Stock', '−5 cabezas · Terneros'],
-      ], 'Una venta con cantidad: Ruralit registra el ingreso y, si el recurso existe en tu stock, también la salida.'),
-
-      h2('Los atajos Ingreso, Gasto y Stock'),
-      p('Arriba del cuadro hay tres atajos que preparan la frase antes de que escribas:'),
-      table(
-        ['Atajo', 'Empieza la frase con', 'Para'],
-        ['**Ingreso**', '`Vendí `', 'Ventas y cobros.'],
-        ['**Gasto**', '`Compré `', 'Compras, pagos y servicios.'],
-        ['**Stock**', '`Ingresé `', 'Entradas o cambios de inventario sin dinero de por medio.'],
-      ),
-
-      h2('Qué entiende Ruralit'),
-      list(
-        '**Montos** con o sin puntos de miles: `5400` o `5.400`.',
-        '**Monedas**: pesos y dólares (`pesos`, `$`, `dólares`, `dls`, `USD`). Si no la escribes, usa la moneda que estés viendo.',
-        '**Categorías** a partir del concepto: gasoil, ración, vacunas, luz, flete, venta de terneros… Ruralit aprende de las correcciones que haces.',
-        '**Cantidades y recursos** de tu stock: cabezas, kilos, litros, bolsas, hectáreas.',
-        '**Fechas** como `ayer`; si no dices nada, el registro queda con la fecha de hoy.',
-      ),
-      phrase('Compré ración por 12.000', [
-        ['Tipo', 'Gasto'],
-        ['Monto', '$ 12.000'],
-        ['Categoría', 'Alimentación / ración'],
-      ]),
-
-      h2('Varios registros en una sola frase'),
-      p('Puedes contar más de una cosa a la vez: `pagué 3000 de gasoil y 1500 de luz`. La vista previa muestra un registro por cada operación; los revisas y los guardas todos juntos.'),
-
-      h2('Si Ruralit no encuentra la categoría'),
-      p('Cuando el concepto no coincide con ninguna categoría de tu establecimiento, Ruralit te propone **crear una nueva** con un nombre sugerido. Puedes aceptarla, cambiarle el nombre o elegir una categoría existente.'),
-
-      h2('Editar o deshacer lo que acabas de guardar'),
-      p('Después de guardar aparece una confirmación con dos botones: **Editar** abre el registro para corregirlo y **Deshacer** lo quita. Pasado ese momento, lo corriges desde [Movimientos](/docs/movimientos/editar-y-eliminar).'),
-      tip('Si prefieres completar un formulario campo por campo, usa la [carga detallada](/docs/registrar/carga-detallada). Las dos formas guardan exactamente lo mismo.'),
-    ],
-  },
-
-  {
-    slug: 'dictado-por-voz',
-    category: 'registrar',
-    title: 'Dictado por voz',
-    summary: 'Toca el micrófono, di lo que pasó y Ruralit lo transcribe al cuadro de registro rápido para que lo revises y confirmes.',
-    keywords: ['voz', 'micrófono', 'hablar', 'dictar', 'audio', 'transcribir', 'manos libres', 'whisper'],
-    updated: UPDATED,
-    related: ['registrar/registro-rapido', 'ayuda/el-dictado-no-funciona', 'primeros-pasos/ruralit-en-el-celular'],
-    blocks: [
-      p('El dictado es la forma más rápida de registrar desde el campo: en vez de escribir, hablas. Ruralit convierte lo que dijiste en texto, lo pone en el cuadro de registro rápido y lo interpreta igual que si lo hubieras escrito.'),
-
-      h2('Cómo dictar'),
-      steps(
-        'En **Inicio**, toca el **micrófono** del cuadro de registro rápido.',
-        'Si es la primera vez, el navegador te pide permiso para usar el micrófono: acéptalo.',
-        'Habla con naturalidad: «gasté cinco mil en gasoil».',
-        'Toca **Detener**. Ruralit transcribe el audio y completa el cuadro.',
-        'Revisa la vista previa y confirma con el botón de enviar.',
-      ),
-      flow(
-        'El dictado nunca guarda solo: siempre ves lo que se entendió antes de confirmar.',
-        node('person', 'Hablas', '«Pagué 30 dólares de sanidad»'),
-        node('phone', 'Se transcribe', 'El texto aparece en el cuadro'),
-        node('ruralit', 'Se interpreta', 'Gasto · USD 30 · Sanidad'),
-        node('person', 'Confirmas', 'Un toque y queda guardado'),
-      ),
-
-      h2('Consejos para que entienda a la primera'),
-      list(
-        'Di el **monto y la moneda**: «treinta dólares», «doce mil pesos».',
-        'Nombra el **concepto** como lo llamarías en tu libreta: gasoil, ración, vacuna, flete.',
-        'Si hay animales o insumos, di la **cantidad**: «vendí cinco terneros».',
-        'En lugares con mucho viento o motor, acerca el teléfono a la boca.',
-      ),
-      note('La primera vez, Ruralit puede tardar unos segundos en preparar el dictado («Preparando dictado»). Las siguientes veces arranca más rápido.'),
-      p('Si el micrófono no responde o aparece «Dictado no disponible», revisa [El dictado no funciona](/docs/ayuda/el-dictado-no-funciona).'),
-    ],
-  },
-
-  {
-    slug: 'carga-detallada',
-    category: 'registrar',
-    title: 'Carga detallada de ingresos y gastos',
-    summary: 'El formulario completo: monto, categoría, fecha, moneda y cotización, observaciones, proyecto, stock asociado e impuestos.',
-    keywords: ['formulario', 'registrar ingreso', 'registrar gasto', 'entrada', 'salida', 'manual', 'confirmar registro', 'observaciones', 'fecha de operación'],
-    updated: UPDATED,
-    related: ['registrar/categorias', 'registrar/otra-moneda', 'impuestos/impuestos-en-cada-registro'],
-    blocks: [
-      p('Cuando necesitas controlar cada campo (una venta con impuestos, una compra en dólares con cotización del día, un gasto que pertenece a un proyecto), usa la carga detallada.'),
+      p('Todo lo que pasa en el campo se carga desde **Nuevo dato**. Eliges qué quieres registrar y se abre su formulario. Cada tipo de registro tiene el suyo, con solo los campos que le corresponden.'),
 
       h2('Dónde está'),
       list(
-        '**En el celular**: el botón **+** junto al cuadro de registro rápido → **Registrar ingreso** o **Registrar gasto**.',
-        '**En la computadora**: los botones **Gasto** e **Ingreso** en la parte superior de Inicio, junto a **Importar**.',
+        '**En la computadora**: el botón **Nuevo dato**, arriba, junto al nombre del establecimiento.',
+        '**En el celular**: el botón redondo **+**. Abre la hoja «Nuevo registro».',
       ),
+      p('Muchas secciones tienen además sus propios accesos. Por ejemplo, el menú **⋯** de un insumo o el **+** de un potrero abren el mismo formulario con ese insumo o ese potrero ya elegido.'),
+
+      h2('Qué puedes registrar'),
+      table(
+        ['Grupo', 'Registros'],
+        ['**Movimientos**', 'Ingreso y Gasto: el dinero que entra y sale del establecimiento.'],
+        ['**Insumos**', 'Nuevo insumo y Cambio de stock (suma, resta o ajusta un insumo).'],
+        ['**Animales**', 'Agregar animales, Movimiento de animales (compra o venta), Nacimiento, Muerte o pérdida, Consumo, Destete, Recuento, Cambiar de categoría, Ubicar animales y Cambio de potrero.'],
+        ['**Agricultura**', 'Siembra y Cosecha de un cultivo, una pastura o un verdeo en un potrero.'],
+        ['**Tareas**', 'Una tarea nueva, eligiendo su categoría: Agricultura, Ganadería, Sanidad, Mantenimiento, Estructura u Otros.'],
+        ['**Proyectos**', 'Nuevo proyecto: una actividad, una inversión, una meta o un activo.'],
+        ['**Importar datos**', 'Excel de movimientos, Excel de stock y Factura PDF.'],
+      ),
+      note('La importación de facturas en PDF no se ofrece en iPhone. Puedes hacerla desde la computadora o desde un teléfono Android.'),
+
+      h2('Con Ruli'),
+      p('En Ruralit Pro también puedes contarle a [Ruli](/docs/ruli/que-es-ruli) lo que pasó, escribiendo o con un audio. Ruli arma la propuesta de registro y solo la guarda si la confirmas. **Nuevo dato** sigue disponible para cargar a mano.'),
+
+      h2('Un dato, varias secciones'),
+      flow(
+        'Lo que registras se refleja solo donde corresponde: no hace falta cargarlo dos veces.',
+        node('person', 'Registras', 'Venta de 20 novillos'),
+        node('ruralit', 'Ruralit guarda', 'El ingreso y la salida de cabezas'),
+        node('stock', 'Animales', 'El rodeo baja en 20 cabezas'),
+        node('chart', 'Balances y Actividad', 'El ingreso aparece en el período'),
+      ),
+      note('Si tu rol en el establecimiento es **Solo ver**, Nuevo dato aparece desactivado: puedes consultar todo, pero no cargar.'),
+    ],
+  },
+
+  {
+    slug: 'ingresos-y-gastos',
+    category: 'registrar',
+    title: 'Registrar un ingreso o un gasto',
+    summary: 'El formulario de dinero: monto, moneda, categoría, fecha y nota, con proyecto, stock e impuestos opcionales.',
+    keywords: ['ingreso', 'gasto', 'formulario', 'registrar ingreso', 'registrar gasto', 'venta', 'compra', 'pago', 'cobro', 'manual', 'nota', 'fecha'],
+    updated: UPDATED,
+    related: ['registrar/categorias', 'registrar/otra-moneda', 'impuestos/impuestos-en-cada-registro'],
+    blocks: [
+      p('Un **ingreso** es dinero que entró al establecimiento y un **gasto**, dinero que salió. Los dos se cargan con el mismo formulario.'),
+      path('Nuevo dato', 'Movimientos', 'Ingreso o Gasto'),
 
       h2('Los campos'),
       table(
         ['Campo', 'Qué va'],
-        ['**Monto**', 'El importe de la operación. Tiene que ser mayor a 0.'],
+        ['**Monto**', 'El importe de la operación. Tiene que ser mayor que 0.'],
         ['**Moneda**', 'Una de las monedas activas del establecimiento.'],
-        ['**Clasificación**', 'La categoría, agrupada por macrocategoría. Puedes crear una nueva sin salir del formulario.'],
-        ['**Fecha de Operación**', 'Hoy por defecto. Cámbiala si estás cargando algo atrasado.'],
-        ['**Observaciones**', 'Opcional: proveedor, número de factura, a quién se le vendió.'],
-        ['**Proyecto**', 'Opcional: enciéndelo para elegir el proyecto al que pertenece este dinero, o crea uno con **Nuevo proyecto**. Ver [Registrar en un proyecto](/docs/proyectos/registrar-en-un-proyecto).'],
-        ['**Stock**', 'Opcional: el recurso, la cantidad y la unidad que entran o salen con esta operación.'],
+        ['**Categoría**', 'A qué corresponde: Venta de animales, Combustible, Sanidad… Puedes crear una nueva sin salir del formulario.'],
+        ['**Fecha**', 'Hoy por defecto. Cámbiala si cargas algo atrasado.'],
+        ['**Nota**', 'Opcional: proveedor, número de factura, a quién se le vendió. Mientras la escribes, Ruralit sugiere una categoría.'],
       ),
-      p('Al terminar, toca **Confirmar Registro**. Si estás editando un registro existente, el botón dice **Guardar Cambios**.'),
+      p('Al terminar, toca **Guardar**. Si estás corrigiendo un registro, el botón dice **Guardar cambios**.'),
 
-      h2('Mover stock en la misma operación'),
-      p('La opción de stock vincula el movimiento de dinero con el inventario: en un **gasto**, «suma stock por una compra»; en un **ingreso**, «resta stock por una venta». Completa recurso, cantidad y unidad, y Ruralit actualiza los dos registros a la vez.'),
+      h2('Opciones'),
+      list(
+        '**Proyecto**: para seguir cuánto deja o cuesta algo. Eliges un proyecto activo o lo creas sin salir del registro. Ver [Registrar en un proyecto](/docs/proyectos/registrar-en-un-proyecto).',
+        '**Actualizar stock**: vincula el dinero con el inventario. En un gasto suma stock por una compra; en un ingreso resta stock por una venta. Completas el recurso, la cantidad y la unidad.',
+        '**Impuestos**: si configuraste tu perfil fiscal, el formulario muestra el desglose. Ver [Impuestos en cada registro](/docs/impuestos/impuestos-en-cada-registro).',
+      ),
 
-      h2('Impuestos'),
-      p('Si configuraste tu perfil fiscal, el formulario muestra el **desglose impositivo**: en ventas puedes activar la aplicación de impuestos y en gastos el **IVA crédito**. Los impuestos no se aplican solos; lo decides en cada registro. Está explicado en [Impuestos en cada registro](/docs/impuestos/impuestos-en-cada-registro).'),
-      warn('Si la fecha cae dentro de un ejercicio contable **cerrado**, no vas a poder guardar. Ver [Cerrar el ejercicio](/docs/balances/cerrar-el-ejercicio).'),
+      h2('Comprar o vender animales'),
+      p('Si el recurso de **Actualizar stock** son animales del rodeo, el formulario también pide los **kilos** (el total de los animales, para calcular el precio por kilo) y el **potrero**: de cuál salen en una venta o a cuál entran en una compra.'),
+      tip('Desde la fila de un animal o de un insumo, las opciones **Compra** y **Venta** abren este mismo formulario con el recurso ya elegido.'),
+      warn('Si la fecha cae en un ejercicio contable **cerrado**, no vas a poder guardar. Ver [Cerrar el ejercicio](/docs/balances/cerrar-el-ejercicio).'),
     ],
   },
 
@@ -146,32 +90,31 @@ export const registrarArticles = [
     slug: 'categorias',
     category: 'registrar',
     title: 'Categorías de ingresos y gastos',
-    summary: 'Cómo se organizan las categorías, cómo crear y editar las tuyas, y para qué sirven la macrocategoría y el código.',
+    summary: 'Cómo se organizan las categorías, cómo crear y editar las tuyas, y para qué sirven el rubro y el código.',
     keywords: ['categoría', 'clasificación', 'macrocategoría', 'código contable', 'rubro', 'crear categoría', 'renombrar', 'eliminar categoría', 'sin categoría'],
     updated: UPDATED,
-    related: ['registrar/carga-detallada', 'primeros-pasos/configuracion-inicial', 'balances/leer-el-balance'],
+    related: ['registrar/ingresos-y-gastos', 'primeros-pasos/configuracion-inicial', 'balances/leer-el-balance'],
     blocks: [
-      p('Cada ingreso y cada gasto lleva una **categoría**: Venta de animales, Combustible, Sanidad, Alimentación / ración… Las categorías son las que después te dicen, en el balance, de dónde viene el dinero y a dónde se va.'),
+      p('Cada ingreso y cada gasto lleva una **categoría**: Venta de animales, Combustible, Sanidad, Alimentación… Las categorías son las que después te dicen, en Balances, de dónde viene el dinero y a dónde se va.'),
 
       h2('De dónde salen'),
-      p('Al crear el establecimiento, Ruralit carga un juego de categorías según el **rubro** que elegiste. Cada establecimiento tiene las suyas: lo que cambias en un campo no afecta a los demás.'),
+      p('Al crear el establecimiento, Ruralit carga categorías sugeridas según el **rubro** que elegiste. Cada establecimiento tiene las suyas: lo que cambias en un campo no afecta a los demás.'),
 
       h2('Administrar categorías'),
       path('Ajustes', 'Este establecimiento', 'Categorías de ingresos'),
       path('Ajustes', 'Este establecimiento', 'Categorías de gastos'),
-      p('Desde ahí creas categorías nuevas, les cambias el nombre, el ícono o el color, y quitas las que no usas.'),
+      p('Desde ahí creas categorías nuevas, les cambias el nombre y quitas las que no usas.'),
       list(
-        '**Macrocategoría**: el grupo al que pertenece (por ejemplo, «Sanidad» agrupa Vacunas, Medicamentos y Antiparasitarios). Ordena el selector y agrupa el balance.',
+        '**Rubro**: el grupo al que pertenece la categoría (por ejemplo, «Sanidad» agrupa Vacunas, Medicamentos y Antiparasitarios). Ordena el selector y agrupa el balance.',
         '**Código**: opcional, para que coincida con el plan de cuentas de tu contador.',
       ),
 
       h2('Crear una categoría mientras registras'),
-      p('No hace falta ir a Ajustes: en la carga detallada puedes crear una categoría desde el mismo selector, y en el registro rápido Ruralit te propone crearla cuando el concepto no coincide con ninguna existente.'),
+      p('No hace falta ir a Ajustes: en el formulario de ingreso o gasto puedes crear una categoría desde el mismo selector.'),
 
       h2('Si quitas una categoría'),
-      p('Los movimientos que la usaban **no se borran**. En el balance quedan agrupados como sin categoría hasta que los reasignes.'),
-      tip('Ruralit aprende de tus correcciones: si en el registro rápido cambias la categoría que te propuso, la próxima frase parecida va a la categoría que elegiste.'),
-      note('Solo quienes tienen permiso de edición en el establecimiento pueden crear o modificar categorías.'),
+      p('Los registros que la usaban **no se borran**. En Balances quedan agrupados como sin categoría hasta que los reasignes.'),
+      note('Un establecimiento **Personalizado** empieza sin categorías: crea al menos una antes de registrar ingresos o gastos. Solo quienes pueden editar el establecimiento crean o modifican categorías.'),
     ],
   },
 
@@ -182,24 +125,20 @@ export const registrarArticles = [
     summary: 'Cada registro guarda su moneda y su cotización. Ruralit no mezcla monedas: las suma por separado.',
     keywords: ['moneda', 'dólares', 'pesos', 'usd', 'uyu', 'ars', 'cotización', 'tipo de cambio', 'divisa', 'convertir'],
     updated: UPDATED,
-    related: ['ajustes/monedas-y-cotizaciones', 'balances/varias-monedas', 'registrar/carga-detallada'],
+    related: ['ajustes/monedas-y-cotizaciones', 'balances/varias-monedas', 'registrar/ingresos-y-gastos'],
     blocks: [
       p('En el campo es común vender en dólares y pagar en pesos. Ruralit guarda cada operación **en la moneda en que ocurrió**, con su cotización, y nunca convierte por su cuenta.'),
 
       h2('Elegir la moneda de un registro'),
-      list(
-        'En el **registro rápido**, di o escribe la moneda: `30 dólares`, `5000 pesos`, `USD 200`. Si no la mencionas, se usa la moneda que estás viendo.',
-        'En la **carga detallada**, elígela en el selector de moneda junto al monto.',
-      ),
-      p('Solo aparecen las monedas **activas** del establecimiento (hasta dos). Se configuran en [Monedas y cotizaciones](/docs/ajustes/monedas-y-cotizaciones).'),
+      p('En el formulario de ingreso o gasto, elige la moneda junto al monto. Solo aparecen las monedas **activas** del establecimiento, que se configuran en [Monedas y cotizaciones](/docs/ajustes/monedas-y-cotizaciones).'),
 
       h2('La cotización'),
-      p('Al registrar en una moneda distinta de la principal, el formulario consulta la **cotización del momento** y la deja editable: puedes escribir la que usaste de verdad en la operación. Si la consulta no responde, Ruralit te pide ingresarla a mano.'),
-      p('Si el movimiento pertenece a un proyecto en otra moneda, también se guarda la **cotización del proyecto**, para que el seguimiento del proyecto sume en su propia moneda.'),
+      p('Al registrar en una moneda distinta de la principal, el formulario consulta la **cotización del día** y la deja editable: puedes escribir la que usaste de verdad. Si la consulta no responde, escríbela a mano.'),
+      p('Si el movimiento pertenece a un proyecto, la cotización también se usa para el resultado del proyecto.'),
 
       h2('Cómo se suman'),
-      p('Movimientos y Balances funcionan como **cuentas paralelas**: los pesos se suman con pesos y los dólares con dólares. Cambias de moneda con las pestañas de moneda de cada sección. Así ningún resultado depende de un tipo de cambio que no elegiste.'),
-      tip('La opción **Convertir a USD** del formulario te muestra cuánto representa el monto en dólares como referencia, pero el registro se guarda en la moneda original.'),
+      p('Balances y Actividad trabajan como **cuentas paralelas**: los pesos se suman con pesos y los dólares con dólares. Así ningún resultado depende de un tipo de cambio que no elegiste.'),
+      tip('Con un monto en la moneda principal, la opción **Convertir a dólares** calcula el equivalente con la cotización que escribas. Si tocas **Usar dólares**, el registro se guarda en dólares. Para usarla, USD tiene que estar activa en **Ajustes › Monedas**.'),
     ],
   },
 ];

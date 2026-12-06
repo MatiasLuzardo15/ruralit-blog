@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog Ruralit | Gestión rural, stock, impuestos y Ruli</title>
-    <meta name="description" content="Novedades y guías de Ruralit: registro de gastos, stock, impuestos, facturas, Excel, trabajo en equipo y Ruli, el asistente de Ruralit Pro.">
+    <title>Novedades | Ruralit</title>
+    <meta name="description" content="Novedades y guías de Ruralit: rodeo y ganadería, Ruli, actividad y chat del equipo, stock, impuestos y cómo sacarle provecho a la app.">
     <meta name="robots" content="index, follow, max-snippet:160, max-image-preview:large, max-video-preview:-1">
+    <meta name="theme-color" content="#F5F4EF">
     <link rel="canonical" href="https://www.ruralit.blog/novedades/">
     <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
     <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
@@ -18,15 +19,15 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ruralit">
     <meta property="og:locale" content="es_UY">
-    <meta property="og:title" content="Blog Ruralit | Gestión Rural, Gastos y Stock">
-    <meta property="og:description" content="Novedades y guías de Ruralit: gastos, stock, impuestos, facturas, Excel, equipo y Ruli, el asistente de Pro.">
+    <meta property="og:title" content="Novedades | Ruralit">
+    <meta property="og:description" content="Novedades y guías de Ruralit: rodeo y ganadería, Ruli, actividad y chat del equipo, stock, impuestos y cómo sacarle provecho a la app.">
     <meta property="og:url" content="https://www.ruralit.blog/novedades/">
     <meta property="og:image" content="https://www.ruralit.blog/og-image.png">
-    <meta property="og:image:alt" content="Panel de balances y gestión financiera de Ruralit">
+    <meta property="og:image:alt" content="Ruralit, la libreta del campo">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Blog Ruralit | Gestión Rural, Gastos y Stock">
-    <meta name="twitter:description" content="Novedades y guías de Ruralit: gastos, stock, impuestos, facturas, Excel, equipo y Ruli, el asistente de Pro.">
+    <meta name="twitter:title" content="Novedades | Ruralit">
+    <meta name="twitter:description" content="Novedades y guías de Ruralit: rodeo y ganadería, Ruli, actividad y chat del equipo, stock, impuestos y cómo sacarle provecho a la app.">
     <meta name="twitter:image" content="https://www.ruralit.blog/og-image.png">
 
     <script type="application/ld+json">
@@ -36,8 +37,8 @@
         {
           "@type": "Blog",
           "@id": "https://www.ruralit.blog/novedades/#blog",
-          "name": "Blog Ruralit",
-          "description": "Novedades y guías prácticas de Ruralit sobre gastos, stock, impuestos, trabajo en equipo y Ruli, el asistente de Ruralit Pro.",
+          "name": "Novedades de Ruralit",
+          "description": "Novedades y guías de Ruralit: rodeo y ganadería, Ruli, actividad y chat del equipo, stock, impuestos y cómo sacarle provecho a la app.",
           "url": "https://www.ruralit.blog/novedades/",
           "inLanguage": "es-UY",
           "publisher": { "@id": "https://www.ruralit.blog/#organization" }
@@ -46,758 +47,173 @@
           "@type": "BreadcrumbList",
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.ruralit.blog/" },
-            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.ruralit.blog/novedades/" }
+            { "@type": "ListItem", "position": 2, "name": "Novedades", "item": "https://www.ruralit.blog/novedades/" }
           ]
         }
       ]
     }
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
-    <style>
-        body.blog-home {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-            background: var(--cream);
-            color: var(--dark);
-            margin: 0;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .blog-shell {
-            max-width: 1120px;
-            width: calc(100% - 64px);
-            margin: 0 auto;
-        }
-
-        .blog-main {
-            padding: 5.875rem 0 3.5rem;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 1.5rem;
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: var(--muted);
-            text-decoration: none;
-            transition: color 0.2s ease, gap 0.2s ease;
-        }
-
-        .back-link:hover {
-            color: var(--dark);
-            gap: 9px;
-        }
-
-        .back-link svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        .blog-hero {
-            max-width: 780px;
-            margin: 0 0 1.75rem;
-            padding: 0;
-            text-align: left;
-        }
-
-        .blog-eyebrow {
-            display: inline-block;
-            margin-bottom: 12px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--amber);
-        }
-
-        .blog-hero h1 {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-            font-size: clamp(3.35rem, 6.2vw, 5rem);
-            font-weight: 300;
-            color: var(--dark);
-            line-height: 1;
-            margin: 0 0 12px;
-            letter-spacing: -0.025em;
-        }
-
-        .blog-hero p {
-            max-width: 620px;
-            margin: 0;
-            font-size: 1.12rem;
-            color: var(--muted);
-            line-height: 1.7;
-        }
-
-        .blog-caption-mount {
-            min-height: 3.8rem;
-            max-width: 680px;
-            display: flex;
-            align-items: flex-start;
-        }
-
-        .blog-caption-mount .rha-live-caption {
-            max-width: 100%;
-            min-height: 3.8rem;
-            padding: 0;
-            color: var(--muted);
-            font-size: 1.12rem;
-            font-weight: 400;
-            line-height: 1.7;
-            text-align: left;
-        }
-
-        .blog-toolbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            padding: 0;
-            margin-bottom: 2.25rem;
-        }
-
-        .bsearch {
-            position: relative;
-            flex: 1;
-            min-width: 220px;
-            max-width: 340px;
-        }
-
-        .bsearch input {
-            width: 100%;
-            height: 40px;
-            padding: 0 14px 0 38px;
-            border: 1px solid rgba(14, 30, 18, 0.1);
-            border-radius: 10px;
-            background: var(--white);
-            color: var(--dark);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-            font-size: 0.85rem;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .bsearch input::placeholder {
-            color: rgba(107, 122, 94, 0.6);
-        }
-
-        .bsearch input:focus {
-            border-color: var(--agri);
-            box-shadow: 0 0 0 3px rgba(46, 158, 83, 0.08);
-        }
-
-        .bsearch-icon {
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 15px;
-            height: 15px;
-            color: rgba(107, 122, 94, 0.5);
-            pointer-events: none;
-        }
-
-        .bfilters {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-            gap: 4px;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
-
-        .bfilters::-webkit-scrollbar {
-            display: none;
-        }
-
-        .bfilter-btn {
-            display: inline-flex;
-            align-items: center;
-            height: 34px;
-            padding: 0 14px;
-            border: 1px solid transparent;
-            border-radius: 8px;
-            background: transparent;
-            color: var(--muted);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-            font-size: 0.8rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .bfilter-btn:hover {
-            color: var(--dark);
-            background: rgba(14, 30, 18, 0.04);
-        }
-
-        .bfilter-btn.active {
-            background: var(--dark);
-            color: var(--white);
-            border-color: var(--dark);
-        }
-
-        .blog-section {
-            margin-bottom: 0;
-            padding: 0;
-        }
-
-        #featured-section {
-            margin-bottom: 0;
-        }
-
-        #latest-section {
-            padding-top: 1.5rem;
-        }
-
-        #upcoming-section {
-            padding-top: 2.25rem;
-        }
-
-        .upcoming-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-        }
-
-        .upcoming-card {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            padding: 20px;
-            background: var(--white);
-            border: 1px solid rgba(14, 30, 18, 0.06);
-            border-radius: 16px;
-        }
-
-        .upcoming-icon {
-            width: 40px;
-            height: 40px;
-            min-width: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--dark);
-            background: rgba(46, 158, 83, 0.08);
-            border-radius: 10px;
-        }
-
-        .upcoming-icon svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        .upcoming-card h3 {
-            margin: 0 0 6px;
-            color: var(--dark);
-            font-size: 0.95rem;
-            font-weight: 600;
-            line-height: 1.35;
-        }
-
-        .upcoming-card p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 0.82rem;
-            line-height: 1.55;
-        }
-
-        .blog-section-header {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 16px;
-        }
-
-        .blog-section-header h2 {
-            margin: 0;
-            font-size: 0.68rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--dark);
-            white-space: nowrap;
-        }
-
-        .article-card {
-            background: var(--white);
-            border: 1px solid rgba(14, 30, 18, 0.06);
-            border-radius: 16px;
-            color: inherit;
-            text-decoration: none;
-            overflow: hidden;
-            transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .article-card:hover {
-            box-shadow: 0 8px 40px rgba(14, 30, 18, 0.08);
-            transform: translateY(-2px);
-            border-color: rgba(14, 30, 18, 0.12);
-        }
-
-        .article-media {
-            background: var(--card);
-        }
-
-        .article-icon {
-            width: 100%;
-            height: 100%;
-            min-height: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: transparent;
-            color: var(--dark);
-        }
-
-        .article-icon svg {
-            width: 56px;
-            height: 56px;
-            opacity: 0.72;
-        }
-
-        .article-featured .article-icon svg {
-            width: 78px;
-            height: 78px;
-        }
-
-        .article-featured {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-            min-height: 360px;
-        }
-
-        .article-featured .article-media {
-            min-height: 360px;
-        }
-
-        .article-featured .article-body {
-            display: flex;
-            flex-direction: column;
-            padding: clamp(1.5rem, 2.8vw, 2.25rem);
-        }
-
-        .btag {
-            display: inline-flex;
-            align-items: center;
-            width: fit-content;
-            margin-bottom: 14px;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 0.65rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        .btag-producto { background: rgba(46, 158, 83, 0.1); color: #1a7a3a; }
-        .btag-mejora { background: rgba(199, 139, 46, 0.12); color: #9a6b1e; }
-        .btag-guia { background: rgba(14, 30, 18, 0.07); color: var(--dark); }
-        .btag-finanzas { background: rgba(13, 148, 136, 0.1); color: #0a7a70; }
-        .btag-campo { background: rgba(146, 64, 14, 0.1); color: #7a3508; }
-
-        .article-featured h3 {
-            margin: 0 0 16px;
-            font-size: clamp(1.55rem, 3vw, 2.15rem);
-            font-weight: 300;
-            line-height: 1.17;
-            letter-spacing: -0.025em;
-            color: var(--dark);
-        }
-
-        .article-featured .bexcerpt {
-            max-width: 540px;
-            margin: 0 0 24px;
-            color: var(--muted);
-            font-size: 1rem;
-            line-height: 1.75;
-        }
-
-        .article-divider {
-            display: none;
-        }
-
-        .bmeta {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.75rem;
-            color: rgba(107, 122, 94, 0.75);
-            font-weight: 400;
-        }
-
-        .bmeta-sep { opacity: 0.45; }
-
-        .bcta-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            width: fit-content;
-            margin-top: 22px;
-            color: var(--agri);
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: color 0.2s ease, gap 0.2s ease;
-        }
-
-        .article-card:hover .bcta-link {
-            color: #1a7a3a;
-            gap: 10px;
-        }
-
-        .articles-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-        }
-
-        .articles-grid .article-card {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            min-width: 0;
-        }
-
-        .articles-grid .article-media {
-            width: 100%;
-            height: clamp(190px, 17vw, 230px);
-            overflow: hidden;
-        }
-
-        .articles-grid .article-body {
-            display: flex;
-            flex: 1;
-            flex-direction: column;
-            padding: 18px 20px 20px;
-        }
-
-        .article-date {
-            margin-bottom: 10px;
-            color: rgba(107, 122, 94, 0.75);
-            font-size: 0.74rem;
-            font-weight: 500;
-        }
-
-        .articles-grid h3 {
-            margin: 0 0 10px;
-            color: var(--dark);
-            font-size: 1rem;
-            font-weight: 600;
-            line-height: 1.35;
-            letter-spacing: -0.01em;
-        }
-
-        .articles-grid .bexcerpt {
-            flex: 1;
-            margin: 0 0 16px;
-            color: var(--muted);
-            font-size: 0.84rem;
-            line-height: 1.6;
-        }
-
-        .article-read {
-            margin-top: auto;
-            color: rgba(107, 122, 94, 0.8);
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-
-        .bempty {
-            display: none;
-            text-align: center;
-            padding: 4rem 2rem;
-        }
-
-        .bempty h3 {
-            margin: 0 0 6px;
-            color: var(--dark);
-            font-size: 1.15rem;
-            font-weight: 300;
-        }
-
-        .bempty p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 0.92rem;
-        }
-
-        @media (max-width: 900px) {
-            .blog-main { padding-top: 5.625rem; }
-            .blog-hero { margin-bottom: 1.75rem; }
-            .blog-toolbar { align-items: flex-start; flex-direction: column; gap: 12px; }
-            .bsearch { max-width: 100%; width: 100%; }
-            .bfilters { justify-content: flex-start; }
-            .article-featured { grid-template-columns: 1fr; }
-            .article-featured .article-media { min-height: 300px; }
-            .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-
-        @media (max-width: 640px) {
-            .blog-shell { width: calc(100% - 40px); }
-            .blog-main { padding: 5.375rem 0 2.75rem; }
-            .back-link { margin-bottom: 1.25rem; }
-            .blog-hero { margin-bottom: 1.5rem; }
-            .blog-hero h1 { font-size: 2.85rem; }
-            .blog-caption-mount,
-            .blog-caption-mount .rha-live-caption { min-height: 7rem; }
-            .blog-caption-mount .rha-live-caption { font-size: 1rem; }
-            .blog-toolbar { margin-bottom: 1.75rem; padding: 0; }
-            .bfilters { flex-wrap: nowrap; width: 100%; overflow-x: auto; padding-bottom: 2px; }
-            .bfilter-btn { white-space: nowrap; }
-            .article-featured .article-media { min-height: 230px; }
-            .article-featured .article-body { padding: 24px; }
-            #featured-section { margin-bottom: 0; }
-            #latest-section { padding-top: 1rem; }
-            #upcoming-section { padding-top: 1.75rem; }
-            .upcoming-grid { grid-template-columns: 1fr; }
-            .articles-grid { grid-template-columns: 1fr; }
-            .articles-grid .article-media { height: clamp(190px, 58vw, 230px); }
-        }
-    </style>
+    <link rel="stylesheet" href="/src/site/article.css">
 </head>
 
-<body class="blog-home">
-    <nav id="navbar">
-        <a href="/" class="nav-logo"><img src="/z.svg" alt="Ruralit" /></a>
-        <div class="nav-links">
-            <a href="/#soluciones">Explora</a>
-            <a href="/#como">Cómo funciona</a>
-            <a href="/planes/">Planes</a>
-            <a href="/novedades/">Novedades</a>
-            <a href="/docs/">Ayuda</a>
-            <a href="/#casos">Casos</a>
-        </div>
-        <div class="nav-cta">
-            <a href="https://ruralit.site/login" class="btn-outline">Iniciar sesión</a>
-            <a href="https://ruralit.site/signup" class="btn-primary">Crear cuenta</a>
-        </div>
-        <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')" aria-label="Menú">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-    </nav>
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="/#soluciones">Explora</a>
-        <a href="/#como">Cómo funciona</a>
-        <a href="/planes/">Planes</a>
-        <a href="/novedades/">Novedades</a>
-        <a href="/docs/">Ayuda</a>
-        <a href="/#casos">Casos</a>
-        <a href="https://ruralit.site/login" class="btn-outline">Iniciar sesión</a>
-        <a href="https://ruralit.site/signup" class="btn-primary">Crear cuenta</a>
-    </div>
+<body>
+    <!--site:header-->
 
-    <main class="blog-main" id="blog">
-        <div class="blog-shell">
-            <a href="/" class="back-link">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                Volver al inicio
+    <main id="contenido">
+      <header class="page-head">
+        <div class="page-head__inner">
+          <div>
+            <nav class="page-breadcrumb" aria-label="Ruta">
+              <a href="/">Inicio</a>
+              <span class="breadcrumb-sep" aria-hidden="true">›</span>
+              <span aria-current="page">Novedades</span>
+            </nav>
+            <h1>Novedades</h1>
+            <p class="lead">Lo que sumamos a Ruralit y guías para sacarle provecho.</p>
+          </div>
+          <!--ruli:libreta-->
+        </div>
+      </header>
+
+      <div class="page-body">
+        <div class="posts-tools" role="search">
+          <label class="sr-only" for="posts-search">Buscar en Novedades</label>
+          <input class="posts-search" id="posts-search" type="search" placeholder="Buscar en Novedades">
+          <div class="chips" role="group" aria-label="Filtrar por tipo">
+            <button class="chip chip--filter" type="button" data-filter="all" aria-pressed="true">Todas</button>
+            <button class="chip chip--filter" type="button" data-filter="producto" aria-pressed="false">Producto</button>
+            <button class="chip chip--filter" type="button" data-filter="mejora" aria-pressed="false">Mejora</button>
+            <button class="chip chip--filter" type="button" data-filter="guia" aria-pressed="false">Guía</button>
+          </div>
+        </div>
+
+        <ul class="posts" role="list">
+          <li class="post post--featured" data-category="producto" data-text="Tu rodeo por categoría, con kilos e indicadores ganaderos Lleva las cabezas por categoría, anota los kilos, cambia animales de categoría y mira el resultado por hectárea y por cabeza en Balances. Producto">
+            <a href="/novedades/rodeo-y-ganaderia">
+              <span class="post__top"><!--badge:animales--><span class="post__tag">Producto</span></span>
+              <h2>Tu rodeo por categoría, con kilos e indicadores ganaderos</h2>
+              <p>Lleva las cabezas por categoría, anota los kilos, cambia animales de categoría y mira el resultado por hectárea y por cabeza en Balances.</p>
+              <span class="post__date">Noviembre 2026</span>
             </a>
-
-            <section class="blog-hero" aria-labelledby="blog-title">
-                <h1 id="blog-title">Ideas desde Ruralit</h1>
-                <div id="novedades-caption-root" class="blog-caption-mount">Escribe o dicta un movimiento con palabras cotidianas. Ruralit reconoce el monto, la categoría y la moneda, y te muestra la vista previa.</div>
-            </section>
-
-            <div class="blog-toolbar" aria-label="Buscar y filtrar artículos">
-                <div class="bsearch">
-                    <svg class="bsearch-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="text" id="blog-search" placeholder="Buscar artículos..." />
-                </div>
-                <div class="bfilters" id="blog-filters">
-                    <button class="bfilter-btn active" data-filter="all">Todos</button>
-                    <button class="bfilter-btn" data-filter="producto">Producto</button>
-                    <button class="bfilter-btn" data-filter="mejora">Mejora</button>
-                    <button class="bfilter-btn" data-filter="guia">Guía</button>
-                    <button class="bfilter-btn" data-filter="finanzas">Finanzas</button>
-                    <button class="bfilter-btn" data-filter="campo">Campo</button>
-                </div>
-            </div>
-
-            <section class="blog-section" id="featured-section">
-                <div class="blog-section-header">
-                    <h2>Destacado</h2>
-                </div>
-                <a href="/novedades/rodeo-y-ganaderia" class="article-card article-featured searchable-article" data-category="producto" data-title="Tu rodeo por categoría, con kilos e indicadores ganaderos" data-excerpt="Rodeo por categoría vacunos y ovinos kilos cambio de categoría e indicadores ganaderos en Balances para todos los planes">
-                    <div class="article-media">
-                        <div class="article-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125C16.5 3.504 17.004 3 17.625 3h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" /></svg></div>
-                    </div>
-                    <div class="article-body">
-                        <span class="btag btag-producto">Todos los planes</span>
-                        <h3>Tu rodeo por categoría, con kilos e indicadores ganaderos</h3>
-                        <p class="bexcerpt">Lleva las cabezas por categoría, anota los kilos, cambia animales de categoría y mira el resultado por hectárea y por cabeza en Balances.</p>
-                        <div class="article-divider"></div>
-                        <div class="bmeta"><span>29 noviembre 2026</span><span class="bmeta-sep">&middot;</span><span>Equipo Ruralit</span><span class="bmeta-sep">&middot;</span><span>4 min de lectura</span></div>
-                        <span class="bcta-link">Leer artículo <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg></span>
-                    </div>
-                </a>
-            </section>
-
-            <section class="blog-section" id="latest-section">
-                <div class="blog-section-header">
-                    <h2>Últimas publicaciones</h2>
-                </div>
-                <div class="articles-grid" id="articles-grid">
-                    <a href="/novedades/ruli-el-asistente" class="article-card searchable-article" data-category="producto" data-title="Ruli, el asistente de Ruralit Pro" data-excerpt="Responde sobre los números de tu campo y te propone registros que tú confirmas exclusivo de Ruralit Pro en beta cerrada">
-                        <div class="article-media"><div class="article-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 0 1 .778-.332 48.294 48.294 0 0 0 5.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" /></svg></div></div>
-                        <div class="article-body"><span class="btag btag-producto">Pro · Beta cerrada</span><span class="article-date">Noviembre 2026</span><h3>Ruli, el asistente de Ruralit Pro</h3><p class="bexcerpt">Responde sobre los números de tu campo y te propone registros que tú confirmas.</p><span class="article-read">3 min de lectura</span></div>
-                    </a>
-                    <a href="/novedades/dictado-inteligente" class="article-card searchable-article" data-category="producto" data-title="Dictado por voz: carga gastos hablando" data-excerpt="Di gasté 5000 en gasoil y Ruralit escucha entiende y carga el movimiento por ti sin escribir nada desde el campo">
-                        <div class="article-media"><div class="article-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" /></svg></div></div>
-                        <div class="article-body"><span class="btag btag-producto">Producto</span><span class="article-date">Junio 2026</span><h3>Dictado por voz: carga gastos hablando</h3><p class="bexcerpt">Di «gasté 5000 en gasoil», revisa la vista previa y guarda el movimiento.</p><span class="article-read">3 min de lectura</span></div>
-                    </a>
-                    <a href="/novedades/actividad-del-equipo" class="article-card searchable-article" data-category="producto" data-title="Panel de Actividad del Equipo" data-excerpt="Sabe quien registro edito o elimino cada movimiento del establecimiento trazabilidad completa de los cambios con opcion de revertirlos sin perder el historial">
-                        <div class="article-media"><div class="article-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg></div></div>
-                        <div class="article-body"><span class="btag btag-producto">Producto</span><span class="article-date">Julio 2026</span><h3>Panel de actividad del equipo</h3><p class="bexcerpt">Quién registró, editó o eliminó cada movimiento, con reversión de cambios. Incluido en Pro.</p><span class="article-read">5 min de lectura</span></div>
-                    </a>
-                    <a href="/novedades/chats-del-equipo" class="article-card searchable-article" data-category="producto" data-title="Chats del Equipo" data-excerpt="Conversa sobre un gasto o movimiento concreto con el dato visible mensajeria interna del establecimiento con cifrado de extremo a extremo">
-                        <div class="article-media"><div class="article-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 0 1-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z" /></svg></div></div>
-                        <div class="article-body"><span class="btag btag-producto">Producto</span><span class="article-date">Julio 2026</span><h3>Chats del equipo</h3><p class="bexcerpt">Conversa sobre un gasto o movimiento concreto, con el dato visible. Cifrado de extremo a extremo.</p><span class="article-read">5 min de lectura</span></div>
-                    </a>
-                    <a href="/novedades/motor-impositivo" class="article-card searchable-article" data-category="mejora" data-title="Impuestos al registrar: IMEBA, IRAE e IVA" data-excerpt="Activa IMEBA o IVA al registrar una venta y revisa el monto bruto y el neto antes de guardar">
-                        <div class="article-media"><div class="article-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25V13.5Zm0 2.25h.008v.008H8.25v-.008Zm0 2.25h.008v.008H8.25v-.008Zm2.492-6.75h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V13.5Zm0 2.25h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008v-.008Zm2.508-6.75h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V13.5Zm0 2.25h.008v.008H12v-.008Zm0 2.25h.008v.008H12v-.008Zm2.508-6.75h.008v.008h-.008v-.008Zm0 2.25h.008v.008h-.008V13.5ZM12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" /></svg></div></div>
-                        <div class="article-body"><span class="btag btag-mejora">Mejora</span><span class="article-date">Junio 2026</span><h3>Impuestos al registrar: IMEBA, IRAE e IVA</h3><p class="bexcerpt">Activa IMEBA o IVA al registrar una venta y revisa el monto bruto y el neto antes de guardar.</p><span class="article-read">4 min de lectura</span></div>
-                    </a>
-                    <a href="/novedades/organiza-los-gastos" class="article-card searchable-article" data-category="guia" data-title="Organiza los gastos de tu campo" data-excerpt="Clasifica gastos por categoría monto y stock para tener claridad total sobre dónde va cada peso">
-                        <div class="article-media"><div class="article-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.166 1.403-.352 1.403-1.1V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375C2.25 5.004 2.754 4.5 3.375 4.5H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" /></svg></div></div>
-                        <div class="article-body"><span class="btag btag-guia">Guía</span><span class="article-date">Mayo 2026</span><h3>Organiza los gastos de tu campo</h3><p class="bexcerpt">Clasifica gastos por categoría, monto y stock para tener claridad total sobre dónde va cada peso.</p><span class="article-read">5 min de lectura</span></div>
-                    </a>
-                    <a href="/novedades/lectura-automatica" class="article-card searchable-article" data-category="mejora" data-title="Facturas en PDF, sin tipearlas" data-excerpt="Sube una factura en PDF y Ruralit propone fecha monto moneda proveedor y categoría para que revises antes de guardar">
-                        <div class="article-media"><div class="article-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5A3.375 3.375 0 0 0 10.125 2.25H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg></div></div>
-                        <div class="article-body"><span class="btag btag-mejora">Mejora</span><span class="article-date">Marzo 2026</span><h3>Facturas en PDF, sin tipearlas</h3><p class="bexcerpt">Sube una factura en PDF y Ruralit propone fecha, monto, moneda, proveedor y categoría. Revisas todo antes de guardar.</p><span class="article-read">4 min de lectura</span></div>
-                    </a>
-                    <a href="/novedades/control-de-stock" class="article-card searchable-article" data-category="guia" data-title="Control de stock y recursos" data-excerpt="Conteo de cabezas de ganado litros de leche bolsas de ración y recursos del establecimiento">
-                        <div class="article-media"><div class="article-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.089v4.286c0 1.136-.847 2.101-1.98 2.193-.34.027-.68.052-1.02.072v3.099l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" /></svg></div></div>
-                        <div class="article-body"><span class="btag btag-guia">Guía</span><span class="article-date">Abril 2026</span><h3>Control de stock y recursos</h3><p class="bexcerpt">Conteo de cabezas de ganado, litros de leche, bolsas de ración y más.</p><span class="article-read">4 min de lectura</span></div>
-                    </a>
-                    <a href="/novedades/importar-datos-excel" class="article-card searchable-article" data-category="guia" data-title="Cómo importar datos desde Excel" data-excerpt="Sube tu planilla elige la hoja mapea las columnas y valida antes de confirmar">
-                        <div class="article-media"><div class="article-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125C16.5 3.504 17.004 3 17.625 3h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" /></svg></div></div>
-                        <div class="article-body"><span class="btag btag-guia">Guía</span><span class="article-date">Abril 2026</span><h3>Cómo importar datos desde Excel</h3><p class="bexcerpt">Sube tu planilla, mapea las columnas y valida antes de confirmar.</p><span class="article-read">4 min de lectura</span></div>
-                    </a>
-                    <a href="/novedades/establecimientos-compartidos" class="article-card searchable-article" data-category="producto" data-title="Establecimientos compartidos" data-excerpt="Invita a tu familia socios o encargado de campo cada persona entra con su cuenta y su rol">
-                        <div class="article-media"><div class="article-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 9.094 9.094 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" /></svg></div></div>
-                        <div class="article-body"><span class="btag btag-producto">Producto</span><span class="article-date">Marzo 2026</span><h3>Establecimientos compartidos</h3><p class="bexcerpt">Invita a tu familia, socios o encargado de campo. Cada persona entra con su cuenta y su rol.</p><span class="article-read">3 min de lectura</span></div>
-                    </a>
-                </div>
-            </section>
-
-            <section class="blog-section" id="upcoming-section">
-                <div class="blog-section-header">
-                    <h2>Próximamente</h2>
-                </div>
-                <div class="upcoming-grid">
-                    <div class="upcoming-card">
-                        <div class="upcoming-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" /></svg></div>
-                        <div>
-                            <h3>Ruli para todas las cuentas Pro</h3>
-                            <p>Hoy está en beta cerrada. Después de la beta, llega a todas las cuentas de Ruralit Pro.</p>
-                        </div>
-                    </div>
-                    <div class="upcoming-card">
-                        <div class="upcoming-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125C16.5 3.504 17.004 3 17.625 3h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" /></svg></div>
-                        <div>
-                            <h3>Ruralit Equipos</h3>
-                            <p>Para operaciones con personas y establecimientos de distintos propietarios. Incluirá a Ruli.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <div class="bempty" id="no-results">
-                <h3>No se encontraron artículos</h3>
-                <p>Prueba con otro término de búsqueda o categoría.</p>
-            </div>
-        </div>
+          </li>
+          <li class="post" data-category="producto" data-text="Ruli, el asistente de Ruralit Pro Responde sobre los números de tu campo y te propone registros que tú confirmas. Pro">
+            <a href="/novedades/ruli-el-asistente">
+              <span class="post__top"><!--badge:chat--><span class="post__tag">Pro</span></span>
+              <h2>Ruli, el asistente de Ruralit Pro</h2>
+              <p>Responde sobre los números de tu campo y te propone registros que tú confirmas.</p>
+              <span class="post__date">Noviembre 2026</span>
+            </a>
+          </li>
+          <li class="post" data-category="producto" data-text="Panel de actividad del equipo Quién registró, editó o eliminó cada dato, con reversión de cambios. Incluido en Pro. Producto">
+            <a href="/novedades/actividad-del-equipo">
+              <span class="post__top"><!--badge:actividad--><span class="post__tag">Producto</span></span>
+              <h2>Panel de actividad del equipo</h2>
+              <p>Quién registró, editó o eliminó cada dato, con reversión de cambios. Incluido en Pro.</p>
+              <span class="post__date">Julio 2026</span>
+            </a>
+          </li>
+          <li class="post" data-category="producto" data-text="Chats del equipo Conversa sobre un dato concreto con tu equipo, con cifrado de extremo a extremo. Producto">
+            <a href="/novedades/chats-del-equipo">
+              <span class="post__top"><!--badge:chat--><span class="post__tag">Producto</span></span>
+              <h2>Chats del equipo</h2>
+              <p>Conversa sobre un dato concreto con tu equipo, con cifrado de extremo a extremo.</p>
+              <span class="post__date">Julio 2026</span>
+            </a>
+          </li>
+          <li class="post" data-category="producto" data-text="Dictado por voz: carga gastos hablando Cómo funcionaba el dictado en Inicio. Hoy esa función ya no está en la app. Archivo">
+            <a href="/novedades/dictado-inteligente">
+              <span class="post__top"><!--badge:documento--><span class="post__tag post__tag--archive">Archivo</span></span>
+              <h2>Dictado por voz: carga gastos hablando</h2>
+              <p>Cómo funcionaba el dictado en Inicio. Hoy esa función ya no está en la app.</p>
+              <span class="post__date">Junio 2026</span>
+            </a>
+          </li>
+          <li class="post" data-category="mejora" data-text="Impuestos al registrar: IMEBA, IRAE e IVA Activa IMEBA o IVA al registrar una venta y revisa el monto bruto y el neto antes de guardar. Mejora">
+            <a href="/novedades/motor-impositivo">
+              <span class="post__top"><!--badge:dinero--><span class="post__tag">Mejora</span></span>
+              <h2>Impuestos al registrar: IMEBA, IRAE e IVA</h2>
+              <p>Activa IMEBA o IVA al registrar una venta y revisa el monto bruto y el neto antes de guardar.</p>
+              <span class="post__date">Junio 2026</span>
+            </a>
+          </li>
+          <li class="post" data-category="guia" data-text="Organiza los gastos de tu campo Clasifica los gastos por categoría para saber a dónde va cada peso. Guía">
+            <a href="/novedades/organiza-los-gastos">
+              <span class="post__top"><!--badge:balances--><span class="post__tag">Guía</span></span>
+              <h2>Organiza los gastos de tu campo</h2>
+              <p>Clasifica los gastos por categoría para saber a dónde va cada peso.</p>
+              <span class="post__date">Mayo 2026</span>
+            </a>
+          </li>
+          <li class="post" data-category="guia" data-text="Control de stock y recursos Cabezas de ganado, litros de leche, bolsas de ración y más, en un solo lugar. Guía">
+            <a href="/novedades/control-de-stock">
+              <span class="post__top"><!--badge:insumos--><span class="post__tag">Guía</span></span>
+              <h2>Control de stock y recursos</h2>
+              <p>Cabezas de ganado, litros de leche, bolsas de ración y más, en un solo lugar.</p>
+              <span class="post__date">Abril 2026</span>
+            </a>
+          </li>
+          <li class="post" data-category="guia" data-text="Cómo importar datos desde Excel Sube tu planilla, une las columnas y revisa antes de confirmar. Guía">
+            <a href="/novedades/importar-datos-excel">
+              <span class="post__top"><!--badge:documento--><span class="post__tag">Guía</span></span>
+              <h2>Cómo importar datos desde Excel</h2>
+              <p>Sube tu planilla, une las columnas y revisa antes de confirmar.</p>
+              <span class="post__date">Abril 2026</span>
+            </a>
+          </li>
+          <li class="post" data-category="mejora" data-text="Facturas en PDF, sin tipearlas Sube una factura en PDF y Ruralit propone fecha, monto, moneda, proveedor y categoría. Mejora">
+            <a href="/novedades/lectura-automatica">
+              <span class="post__top"><!--badge:documento--><span class="post__tag">Mejora</span></span>
+              <h2>Facturas en PDF, sin tipearlas</h2>
+              <p>Sube una factura en PDF y Ruralit propone fecha, monto, moneda, proveedor y categoría.</p>
+              <span class="post__date">Marzo 2026</span>
+            </a>
+          </li>
+          <li class="post" data-category="producto" data-text="Establecimientos compartidos Invita a tu familia, socios o encargado. Cada persona entra con su cuenta y su rol. Producto">
+            <a href="/novedades/establecimientos-compartidos">
+              <span class="post__top"><!--badge:equipo--><span class="post__tag">Producto</span></span>
+              <h2>Establecimientos compartidos</h2>
+              <p>Invita a tu familia, socios o encargado. Cada persona entra con su cuenta y su rol.</p>
+              <span class="post__date">Marzo 2026</span>
+            </a>
+          </li>
+        </ul>
+        <p class="posts-empty" id="posts-empty" hidden>No hay entradas con ese filtro. Prueba con otra palabra.</p>
+      </div>
     </main>
 
-    <footer>
-        <div class="container">
-            <div class="footer-simple">
-                <a href="/" class="nav-logo">ruralit<span class="logo-dot">.</span></a>
-                <a href="/" class="footer-back">
-                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
-                    Volver al inicio
-                </a>
-            </div>
-        </div>
-    </footer>
+    <!--site:footer-->
 
     <script>
-        const filterBtns = document.querySelectorAll('.bfilter-btn');
-        const articles = document.querySelectorAll('.searchable-article');
-        const featuredSection = document.getElementById('featured-section');
-        const latestSection = document.getElementById('latest-section');
-        const upcomingSection = document.getElementById('upcoming-section');
-        const noResults = document.getElementById('no-results');
-        const searchInput = document.getElementById('blog-search');
-        const blogMain = document.querySelector('.blog-main');
-        let activeFilter = 'all';
-
-        function normalize(value) {
-            return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      (function () {
+        var input = document.getElementById('posts-search');
+        var buttons = document.querySelectorAll('[data-filter]');
+        var posts = document.querySelectorAll('.post');
+        var empty = document.getElementById('posts-empty');
+        var filter = 'all';
+        var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+        function apply() {
+          var q = norm(input.value.trim());
+          var shown = 0;
+          posts.forEach(function (p) {
+            var ok = (filter === 'all' || p.dataset.category === filter) && (!q || norm(p.dataset.text).indexOf(q) !== -1);
+            p.hidden = !ok;
+            if (ok) shown++;
+          });
+          empty.hidden = shown !== 0;
         }
-
-        function articleMatches(article, query) {
-            const category = article.dataset.category;
-            const title = article.dataset.title || article.querySelector('h3')?.textContent || '';
-            const excerpt = article.dataset.excerpt || article.querySelector('.bexcerpt')?.textContent || '';
-            const text = normalize(`${title} ${excerpt} ${category}`);
-            const matchFilter = activeFilter === 'all' || category === activeFilter;
-            const matchSearch = !query || text.includes(query);
-            return matchFilter && matchSearch;
-        }
-
-        function hasActiveSearchOrFilter() {
-            return normalize(searchInput.value) || activeFilter !== 'all';
-        }
-
-        function lockBlogHeight() {
-            if (!blogMain || hasActiveSearchOrFilter()) return;
-            blogMain.style.minHeight = '';
-            blogMain.style.minHeight = `${blogMain.offsetHeight}px`;
-        }
-
-        function applyFilters() {
-            const query = normalize(searchInput.value);
-            let visibleCount = 0;
-
-            articles.forEach(article => {
-                const shouldShow = articleMatches(article, query);
-                article.style.display = shouldShow ? '' : 'none';
-                if (shouldShow) visibleCount++;
-            });
-
-            const featuredVisible = featuredSection.querySelector('.searchable-article')?.style.display !== 'none';
-            const latestVisible = Array.from(latestSection.querySelectorAll('.searchable-article')).some(article => article.style.display !== 'none');
-
-            featuredSection.style.display = featuredVisible ? '' : 'none';
-            latestSection.style.display = latestVisible ? '' : 'none';
-            upcomingSection.style.display = query || activeFilter !== 'all' ? 'none' : '';
-            noResults.style.display = visibleCount === 0 && (query || activeFilter !== 'all') ? 'block' : 'none';
-
-            if (!query && activeFilter === 'all') {
-                requestAnimationFrame(lockBlogHeight);
-            }
-        }
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                activeFilter = btn.dataset.filter;
-                applyFilters();
-            });
+        buttons.forEach(function (b) {
+          b.addEventListener('click', function () {
+            filter = b.dataset.filter;
+            buttons.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+            apply();
+          });
         });
-
-        searchInput.addEventListener('input', applyFilters);
-        requestAnimationFrame(lockBlogHeight);
-        window.addEventListener('load', lockBlogHeight);
-        window.addEventListener('resize', () => requestAnimationFrame(lockBlogHeight));
+        input.addEventListener('input', apply);
+      })();
     </script>
-    <script type="module" src="/src/novedades.jsx"></script>
 </body>
+
 </html>

@@ -1,6 +1,6 @@
 import { flow, h2, list, node, note, p, path, steps, table, tip, warn } from '../blocks.js';
 
-const UPDATED = '2026-10-05';
+const UPDATED = '2026-12-06';
 
 export const balancesArticles = [
   {
@@ -12,7 +12,7 @@ export const balancesArticles = [
     updated: UPDATED,
     related: ['balances/indicadores-de-rentabilidad', 'balances/ano-civil-o-ejercicio-agricola', 'balances/varias-monedas'],
     blocks: [
-      p('**Balances** convierte tus movimientos en la marcha económica del establecimiento: cuánto entró, cuánto salió, cuánto quedó y de dónde viene cada número. No hay nada que cargar aquí: todo sale de lo que registraste.'),
+      p('**Balances** convierte tus ingresos y gastos en la marcha económica del establecimiento: cuánto entró, cuánto salió, cuánto quedó y de dónde viene cada número. No hay nada que cargar aquí: todo sale de lo que registraste.'),
 
       h2('Elige qué quieres ver'),
       table(
@@ -32,10 +32,16 @@ export const balancesArticles = [
       ),
 
       h2('Bajar al detalle de una categoría'),
-      p('Toca una categoría en las barras de distribución: se abre el detalle con todos los movimientos que la componen en el período. Desde ahí puedes abrir cualquiera de ellos y corregirlo.'),
+      p('Toca una categoría en las barras de distribución: se abre el detalle con todos los registros que la componen en el período. Desde ahí puedes abrir cualquiera de ellos y corregirlo.'),
 
-      h2('Stock en el balance'),
-      p('Si llevas stock, el análisis del período incluye el **inventario productivo**: cómo cambiaron tus recursos entre el inicio y el final del período, además del dinero.'),
+      h2('Insumos y animales en el balance'),
+      p('Si llevas insumos o animales, la lectura del período también comenta los cambios físicos: qué recurso se movió más, si salió más stock del que entró o si hay cambios de stock sin un ingreso o un gasto asociado.'),
+
+      h2('Ganadería y proyectos'),
+      list(
+        'Si el campo tiene rodeo, el grupo **Ganadería** muestra los indicadores del período. Ver [Indicadores ganaderos](/docs/animales/indicadores-ganaderos).',
+        'Al final está la tarjeta **Proyectos**, con cada proyecto activo y su avance. Ver [Seguir un proyecto](/docs/proyectos/seguir-un-proyecto).',
+      ),
 
       h2('Impuestos'),
       p('Si tienes un perfil fiscal con IVA, Balances suma un panel con el **IVA débito, el IVA crédito** y la diferencia del período. Ver [Resumen de IVA](/docs/impuestos/resumen-de-iva).'),
@@ -68,8 +74,8 @@ export const balancesArticles = [
       ),
 
       h2('La lectura económica'),
-      p('Debajo de los indicadores, Ruralit explica **cómo se forma el resultado neto** y sugiere **qué hacer con esta lectura**: cargar movimientos que faltan, validar gastos o revisar la estructura de costos. Son orientaciones, no reemplazan el análisis de tu contador o asesor.'),
-      tip('Los indicadores son tan buenos como tus registros. Si un mes parece raro, revisa en [Movimientos](/docs/movimientos/buscar-y-filtrar) que no falte nada ni haya un gasto duplicado.'),
+      p('Debajo de los indicadores, Ruralit explica **cómo se forma el resultado neto** y sugiere **qué hacer con esta lectura**: cargar registros que faltan, validar gastos o revisar la estructura de costos. Son orientaciones, no reemplazan el análisis de tu contador o asesor.'),
+      tip('Los indicadores son tan buenos como tus registros. Si un mes parece raro, revisa en [Actividad](/docs/actividad/buscar-y-filtrar) que no falte nada ni haya un gasto duplicado.'),
     ],
   },
 
@@ -98,7 +104,7 @@ export const balancesArticles = [
 
       h2('Cambiarlo'),
       path('Ajustes', 'Este establecimiento', 'Período contable y archivo', 'Período contable'),
-      p('El cambio aplica a todo el establecimiento y a todo el equipo. Tus movimientos no cambian: solo cambia cómo se agrupan.'),
+      p('El cambio aplica a todo el establecimiento y a todo el equipo. Tus registros no cambian: solo cambia cómo se agrupan.'),
       note('Si ya cerraste ejercicios con un modo, esos cierres quedan archivados tal como estaban.'),
     ],
   },
@@ -119,7 +125,7 @@ export const balancesArticles = [
 
       h2('Dónde sí se consolida'),
       list(
-        '**Proyectos** puede consolidar en la moneda base del proyecto, usando la cotización guardada en cada movimiento.',
+        '**Proyectos** puede consolidar en la moneda base del proyecto, usando la cotización guardada en cada registro.',
         'Los **cierres de ejercicio** guardan los totales de cada moneda por separado.',
       ),
     ],
@@ -132,9 +138,9 @@ export const balancesArticles = [
     summary: 'El cierre guarda una foto inmutable del año y bloquea los cambios en ese período. Se puede reabrir con un motivo.',
     keywords: ['cierre', 'cerrar ejercicio', 'cerrar año', 'reabrir', 'archivo contable', 'ejercicio cerrado', 'bloqueado', 'snapshot', 'motivo'],
     updated: UPDATED,
-    related: ['balances/ano-civil-o-ejercicio-agricola', 'reportes/tipos-de-reporte', 'movimientos/editar-y-eliminar'],
+    related: ['balances/ano-civil-o-ejercicio-agricola', 'reportes/tipos-de-reporte', 'actividad/editar-y-eliminar'],
     blocks: [
-      p('Cuando termina un año (civil o agrícola), puedes **cerrarlo**. El cierre guarda una foto completa del período (totales por moneda, mes a mes, categorías, impuestos, proyectos e inventario) y desde ese momento nadie puede agregar, editar ni borrar movimientos con fechas dentro de ese período.'),
+      p('Cuando termina un año (civil o agrícola), puedes **cerrarlo**. El cierre guarda una foto completa del período (totales por moneda, mes a mes, categorías, impuestos, proyectos e inventario) y desde ese momento nadie puede agregar, editar ni borrar ingresos y gastos con fechas dentro de ese período.'),
       flow(
         'El ciclo de un ejercicio.',
         node('chart', 'Abierto', 'Se registra con normalidad'),
@@ -157,7 +163,7 @@ export const balancesArticles = [
 
       h2('Reabrir'),
       p('Si encuentras un error en un período cerrado, reábrelo desde el mismo panel. Ruralit te pide un **motivo**, que queda registrado. Corrige lo necesario y vuelve a cerrar para actualizar la foto.'),
-      warn('Mientras un período está cerrado, cualquier intento de registrar o modificar un movimiento con fecha en ese período se rechaza, también desde el registro rápido y las importaciones.'),
+      warn('Mientras un período está cerrado, cualquier intento de registrar o modificar un ingreso o un gasto con fecha en ese período se rechaza, también desde Ruli y las importaciones.'),
 
       h2('El archivo contable'),
       path('Ajustes', 'Este establecimiento', 'Período contable y archivo', 'Archivo contable'),

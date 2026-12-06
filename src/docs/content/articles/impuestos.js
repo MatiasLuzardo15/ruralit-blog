@@ -1,6 +1,6 @@
 import { h2, list, note, p, path, steps, table, tip, warn } from '../blocks.js';
 
-const UPDATED = '2026-10-05';
+const UPDATED = '2026-12-06';
 
 export const impuestosArticles = [
   {
@@ -47,9 +47,9 @@ export const impuestosArticles = [
     summary: 'Aplica impuestos a una venta, suma el IVA crédito a una compra y entiende el gasto automático en la categoría Impuestos.',
     keywords: ['aplicar impuestos', 'venta', 'iva débito', 'iva crédito', 'iva incluido', 'retención', 'desglose impositivo', 'categoría impuestos', 'gasto automático'],
     updated: UPDATED,
-    related: ['impuestos/perfil-fiscal', 'registrar/carga-detallada', 'impuestos/resumen-de-iva'],
+    related: ['impuestos/perfil-fiscal', 'registrar/ingresos-y-gastos', 'impuestos/resumen-de-iva'],
     blocks: [
-      p('Con el perfil fiscal configurado, la [carga detallada](/docs/registrar/carga-detallada) muestra un **desglose impositivo**. Los impuestos son opcionales en cada registro: no se aplican solos.'),
+      p('Con el perfil fiscal configurado, el formulario de [ingreso o gasto](/docs/registrar/ingresos-y-gastos) muestra un **desglose impositivo**. Los impuestos son opcionales en cada registro: no se aplican solos.'),
 
       h2('En una venta'),
       steps(
@@ -63,14 +63,14 @@ export const impuestosArticles = [
       h2('En una compra'),
       steps(
         'Registra el gasto.',
-        'Activa **IVA crédito** si la compra tiene IVA deducible.',
-        'Indica si el monto que escribiste ya **incluye el IVA** o si hay que sumarlo.',
+        'Activa **Incluir IVA Crédito en el costo** si la compra tiene IVA.',
+        'Elige **IVA incluido** si el monto que escribiste ya lo contiene, o **IVA por fuera** si hay que sumarlo.',
       ),
-      p('El IVA queda guardado en el movimiento y suma al crédito fiscal del período.'),
+      p('El IVA queda guardado en el registro y suma al crédito fiscal del período. La opción aparece solo si el perfil y las reglas del campo lo permiten.'),
 
       h2('Dónde se ve'),
       list(
-        'En **Movimientos**, los registros con IVA llevan una marca de débito o crédito.',
+        'En **Actividad**, cada registro guarda su desglose de impuestos.',
         'En **Balances**, el panel fiscal resume el IVA del período.',
       ),
       note('Si el formulario dice «Sin perfil fiscal» o «Sin reglas impositivas activas para esta categoría», revisa tu [perfil fiscal](/docs/impuestos/perfil-fiscal) o las [reglas](/docs/impuestos/reglas-impositivas).'),

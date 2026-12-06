@@ -37,7 +37,7 @@ export const useLocation = () => {
   return location;
 };
 
-/** `/docs/stock/agregar-un-recurso` → `{ categoryId: 'stock', slug: 'agregar-un-recurso' }` */
+/** `/docs/insumos/agregar-un-insumo` → `{ categoryId: 'insumos', slug: 'agregar-un-insumo' }` */
 export const parseDocsPath = pathname => {
   const rest = pathname.startsWith(DOCS_BASE) ? pathname.slice(DOCS_BASE.length) : pathname;
   const [categoryId, slug] = rest.split('/').filter(Boolean).map(decodeURIComponent);

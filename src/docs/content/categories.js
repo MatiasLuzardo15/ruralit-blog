@@ -11,27 +11,42 @@ export const DOC_CATEGORIES = [
   {
     id: 'ruli',
     title: 'Ruli',
-    description: 'El asistente de Ruralit Pro, hoy en beta cerrada: qué hace, cómo se confirma y tu privacidad.',
+    description: 'El asistente de Ruralit Pro, en la app y por WhatsApp: qué hace, cómo se confirma y tu privacidad.',
   },
   {
     id: 'registrar',
-    title: 'Registrar movimientos',
-    description: 'El registro rápido con texto o voz, la carga detallada, categorías y monedas.',
+    title: 'Registrar',
+    description: 'Nuevo dato: ingresos, gastos, categorías y monedas, y todo lo que puedes cargar.',
   },
   {
-    id: 'movimientos',
-    title: 'Movimientos',
-    description: 'El historial de ingresos y gastos: buscar, filtrar, corregir, eliminar y exportar.',
+    id: 'actividad',
+    title: 'Actividad',
+    description: 'Todo lo registrado en una lista: buscar, filtrar, corregir, borrar y exportar.',
   },
   {
-    id: 'stock',
-    title: 'Stock e inventario',
-    description: 'Animales, cultivos, insumos y maquinaria con su saldo, stock mínimo e historial.',
+    id: 'animales',
+    title: 'Animales',
+    description: 'El rodeo por categoría, nacimientos, muertes, compras y ventas, UG, carga e indicadores ganaderos.',
   },
   {
-    id: 'ganaderia',
-    title: 'Ganadería',
-    description: 'El rodeo por categoría, los cambios de categoría, los kilos y los indicadores ganaderos de Balances.',
+    id: 'potreros',
+    title: 'Potreros',
+    description: 'Los potreros del campo, dónde están los animales, el mapa y la rotación.',
+  },
+  {
+    id: 'agricultura',
+    title: 'Agricultura',
+    description: 'Siembras y cosechas de cultivos, pasturas y verdeos en cada potrero.',
+  },
+  {
+    id: 'insumos',
+    title: 'Insumos',
+    description: 'Lo que guardas, usas y produces: saldos, ingresos, usos, recuentos y stock mínimo.',
+  },
+  {
+    id: 'tareas',
+    title: 'Tareas',
+    description: 'Los trabajos del campo con responsables y fecha, en lista, tablero o calendario, y su orden de trabajo.',
   },
   {
     id: 'balances',
@@ -46,7 +61,7 @@ export const DOC_CATEGORIES = [
   {
     id: 'reportes',
     title: 'Reportes',
-    description: 'Informes en PDF y CSV de movimientos, balance, stock, proyectos y ejercicios.',
+    description: 'Informes en PDF y CSV de ingresos y gastos, balance, stock, proyectos y ejercicios. Incluido en Pro.',
   },
   {
     id: 'importar',
@@ -56,7 +71,7 @@ export const DOC_CATEGORIES = [
   {
     id: 'equipo',
     title: 'Equipo y colaboración',
-    description: 'Invitaciones, roles, actividad del equipo, reversiones y chats cifrados.',
+    description: 'Invitaciones, roles, cambios del equipo, reversiones y chats cifrados.',
   },
   {
     id: 'impuestos',
@@ -66,7 +81,7 @@ export const DOC_CATEGORIES = [
   {
     id: 'ajustes',
     title: 'Cuenta y ajustes',
-    description: 'Perfil, establecimientos, monedas, categorías, apariencia y notificaciones.',
+    description: 'Perfil, establecimientos, monedas, apariencia y notificaciones.',
   },
   {
     id: 'seguridad',
@@ -76,11 +91,11 @@ export const DOC_CATEGORIES = [
   {
     id: 'planes',
     title: 'Planes',
-    description: 'Qué incluye Gratis, Ruralit Pro y Equipos, y cómo pedir la prueba gratuita.',
+    description: 'Qué incluye Gratis, Ruralit Pro y Equipos, la prueba gratuita y cómo pedir Pro.',
   },
   {
     id: 'ayuda',
     title: 'Solución de problemas',
-    description: 'Qué hacer si el dictado no responde, un registro no se guarda o falta un dato.',
+    description: 'Qué hacer si no puedes entrar, un registro no se guarda, no ves a Ruli o el mapa.',
   },
 ];
