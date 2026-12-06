@@ -149,7 +149,7 @@ export default function DocsApp() {
       )}
 
       {isHome ? (
-        <main className="dx-home">{page}</main>
+        <div className="dx-home">{page}</div>
       ) : (
         <div className="dx-notebook">
           <aside className="dx-spine">
@@ -161,7 +161,7 @@ export default function DocsApp() {
               <DocsIndex categoryId={category?.id} slug={article?.slug} toc={toc} />
             </div>
           </aside>
-          <main className="dx-page-main">{page}</main>
+          <div className="dx-page-main">{page}</div>
         </div>
       )}
 
