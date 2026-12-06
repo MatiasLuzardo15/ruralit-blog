@@ -49,7 +49,7 @@ export const primerosPasosArticles = [
       p('Todo lo que registras pertenece a un **establecimiento** (tu campo). Puedes tener más de uno y cambiar entre ellos sin mezclar los números: cada establecimiento tiene sus propias categorías, monedas, stock, proyectos y equipo. Cuántos puedes tener depende de tu plan; lo ves en [Gratis, Pro y Equipos](/docs/planes/gratis-pro-y-equipos).'),
 
       h2('Dónde se usa'),
-      p('Ruralit funciona en el navegador, en la computadora, en una tablet o en el celular, y tiene una app para Android. Tu cuenta y tus datos son los mismos en todos los dispositivos, y hace falta conexión a internet. Los pasos para tenerlo a mano en el teléfono están en [Ruralit en el celular](/docs/primeros-pasos/ruralit-en-el-celular).'),
+      p('Ruralit funciona en el navegador, en la computadora, en una tablet o en el celular, y se instala desde el navegador. Tu cuenta y tus datos son los mismos en todos los dispositivos, y hace falta conexión a internet. Los pasos para tenerlo a mano en el teléfono están en [Ruralit en el celular](/docs/primeros-pasos/ruralit-en-el-celular).'),
       tip('La primera vez que entras a cada sección, Ruralit te muestra una guía corta de unos pocos pasos. Después queda libre para trabajar.'),
     ],
   },
@@ -179,13 +179,13 @@ export const primerosPasosArticles = [
     slug: 'ruralit-en-el-celular',
     category: 'primeros-pasos',
     title: 'Ruralit en el celular',
-    summary: 'Usa la app para Android o la aplicación web, y agrégala a la pantalla de inicio para abrirla como una app más.',
+    summary: 'Ruralit se usa desde el navegador. Agrégala a la pantalla de inicio para abrirla como una app más.',
     keywords: ['móvil', 'celular', 'teléfono', 'instalar', 'pantalla de inicio', 'app', 'android', 'iphone', 'pwa', 'acceso directo'],
-    updated: '2026-11-15',
-    related: ['primeros-pasos/moverte-por-ruralit', 'registrar/dictado-por-voz', 'seguridad/bloqueo-con-pin'],
+    updated: '2026-12-06',
+    related: ['primeros-pasos/moverte-por-ruralit', 'ruli/que-es-ruli', 'seguridad/bloqueo-con-pin'],
     blocks: [
       p('Ruralit está pensado para usarse en el campo, con una mano y a veces sin tiempo para escribir. En el celular tienes las mismas secciones que en la computadora, con una navegación adaptada al pulgar. Necesita conexión a internet.'),
-      p('En Android puedes usar la **app de Ruralit** o la aplicación web. En iPhone no hay app: se usa la aplicación web desde Safari.'),
+      p('Ruralit no se descarga de una tienda: se abre en el navegador, en Android o en iPhone, y se agrega a la pantalla de inicio.'),
 
       h2('Agregarlo a la pantalla de inicio'),
       h3('En Android (Chrome)'),
@@ -201,11 +201,10 @@ export const primerosPasosArticles = [
         'Elige **Agregar a inicio**.',
       ),
       p('A partir de ahí Ruralit aparece con su ícono junto a tus otras apps y se abre a pantalla completa. Ruralit no está publicada en Play Store ni en App Store.'),
-      note('En iPhone, la importación de facturas PDF no está disponible. El resto de las secciones funciona igual.'),
 
       h2('Lo que más se usa desde el teléfono'),
       list(
-        '**Dictar** un gasto o una venta con el micrófono, sin escribir. Ver [Dictado por voz](/docs/registrar/dictado-por-voz).',
+        '**Preguntarle a Ruli** en Asistente, o escribirle por WhatsApp. Ver [Qué es Ruli](/docs/ruli/que-es-ruli).',
         '**Revisar el stock** antes de comprar insumos.',
         'Mirar el **balance del mes** en un minuto.',
         'Responder en los **chats del equipo** sobre un registro concreto.',

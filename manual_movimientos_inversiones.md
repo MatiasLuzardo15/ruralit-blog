@@ -1,3 +1,5 @@
+> **Documento histórico (diciembre de 2026).** Describe Ruralit a mitad de 2026 y ya no coincide con la app. El manual vigente está en `manual/index.html` y en el centro de ayuda (`/docs/`). No se publica.
+
 > **Desactualizado (noviembre de 2026).** Este archivo describe la pantalla anterior de Proyectos. Desde noviembre de 2026, Proyectos es una opción del registro principal y su seguimiento está en Balances › Proyectos. La guía vigente está en `/docs/proyectos`.
 
 # Guía de Movimientos: Proyectos e Inversiones

@@ -1,3 +1,5 @@
+> **Documento histórico (diciembre de 2026).** Describe Ruralit a mitad de 2026 y ya no coincide con la app. El manual vigente está en `manual/index.html` y en el centro de ayuda (`/docs/`). No se publica.
+
 # Manual de Usuario: Ruralit – Gestión Agropecuaria Inteligente
 
 Bienvenido a **Ruralit**. Esta guía detalla el funcionamiento real de las herramientas de registro y análisis de tu establecimiento.

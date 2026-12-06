@@ -1,20 +1,20 @@
 import { h2, list, note, p, tip, warn } from '../blocks.js';
 
-const UPDATED = '2026-11-15';
+const UPDATED = '2026-12-06';
 
 export const ruliArticles = [
   {
     slug: 'que-es-ruli',
     category: 'ruli',
     title: 'Qué es Ruli',
-    summary: 'El asistente conversacional de Ruralit Pro: responde sobre tu campo y te propone registros que tú confirmas. Hoy está en beta cerrada.',
-    keywords: ['ruli', 'asistente', 'pro', 'beta', 'chat', 'inicio', 'audio', 'inteligencia artificial', 'confirmar', 'cupo', 'privacidad', 'nombre del asistente'],
+    summary: 'El asistente conversacional de Ruralit Pro: responde sobre tu campo y te propone registros que tú confirmas, en la app y por WhatsApp.',
+    keywords: ['ruli', 'asistente', 'pro', 'whatsapp', 'chat', 'asistente', 'audio', 'inteligencia artificial', 'confirmar', 'cupo', 'privacidad', 'nombre del asistente'],
     updated: UPDATED,
     related: ['planes/gratis-pro-y-equipos', 'planes/prueba-gratuita-de-pro', 'registrar/registro-rapido'],
     blocks: [
-      p('**Ruli** es el asistente conversacional de Ruralit. Vive en **Inicio**: le escribes o le envías un audio, y responde con los datos del establecimiento que tienes activo. Cuando le pides registrar algo, te muestra una propuesta y solo la guarda si la confirmas.'),
-      p('Ruli es **exclusivo de Ruralit Pro**, y también lo incluirá Equipos cuando se lance. Hoy está en **beta cerrada**: se habilita por cuenta y sus funciones se encienden por etapas.'),
-      note('Si tu campo no tiene Ruli, ves el Inicio de siempre, con el registro rápido. Cuando Ruli está activo, Inicio pasa a ser su chat y el menú **+** conserva todas las cargas manuales.'),
+      p('**Ruli** es el asistente conversacional de Ruralit. Vive en **Asistente**: le escribes o le envías un audio, y responde con los datos del establecimiento que tienes activo. Cuando le pides registrar algo, te muestra una propuesta y solo la guarda si la confirmas.'),
+      p('Ruli es parte de **Ruralit Pro**. También puedes hablarle **por WhatsApp**: le escribes o le mandas un audio desde tu número, una vez verificado en tu perfil.'),
+      note('Quien no maneja el dinero del campo también puede usar Ruli para cargar datos y consultar, sin ver las finanzas.'),
 
       h2('Qué puede hacer'),
       list(
@@ -25,7 +25,7 @@ export const ruliArticles = [
         '**Entender audios**: transcribe lo que dijiste y te muestra el texto. Si quedó mal, **Corregir** lo pasa al cuadro de texto para editarlo y enviarlo otra vez.',
         '**Llamarse como quieras**: puedes cambiarle el nombre desde Ajustes. El cambio es solo para ti.',
       ),
-      tip('Las funciones dependen de tu rol y de la etapa de la beta. Pregúntale «¿Qué puedes hacer?» y te dice lo que tiene habilitado.'),
+      tip('Las funciones dependen de tu rol. Pregúntale «¿Qué puedes hacer?» y te dice lo que tiene habilitado.'),
 
       h2('Cómo se confirma'),
       list(
@@ -45,7 +45,7 @@ export const ruliArticles = [
       ),
 
       h2('Cupo de uso'),
-      p('El uso de Ruli tiene un **cupo mensual** por cuenta y puede haber un tope por integrante del establecimiento. Si se agota o no se puede verificar, Ruli te avisa y sigues registrando con el menú **+**.'),
+      p('El uso de Ruli tiene un **cupo mensual** por cuenta y puede haber un tope por integrante del establecimiento. Si se agota o no se puede verificar, Ruli te avisa y sigues registrando desde cada sección.'),
 
       h2('Privacidad'),
       list(
@@ -57,7 +57,7 @@ export const ruliArticles = [
       p('El detalle está en la [Política de Privacidad](/privacidad/).'),
 
       h2('Cómo acceder'),
-      p('Ruli es parte de Ruralit Pro. Si todavía no tienes Pro, puedes [pedir la prueba gratuita](/docs/planes/prueba-gratuita-de-pro). Durante la beta cerrada, Ruli se habilita de a poco: si tienes Pro y todavía no lo ves en Inicio, tu cuenta aún no está en la beta.'),
+      p('Ruli es parte de Ruralit Pro. Si todavía no tienes Pro, puedes [pedir la prueba gratuita](/docs/planes/prueba-gratuita-de-pro). En la app lo encuentras en **Asistente**. Para usarlo por WhatsApp, verifica tu número en tu perfil.'),
       warn('No incluyas en tus mensajes datos que Ruli no necesita, como contraseñas o números de tarjeta: lo que escribes o dices se envía tal cual.'),
     ],
   },

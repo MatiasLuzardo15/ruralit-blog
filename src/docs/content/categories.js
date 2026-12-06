@@ -11,7 +11,7 @@ export const DOC_CATEGORIES = [
   {
     id: 'ruli',
     title: 'Ruli',
-    description: 'El asistente de Ruralit Pro, hoy en beta cerrada: qué hace, cómo se confirma y tu privacidad.',
+    description: 'El asistente de Ruralit Pro, en la app y por WhatsApp: qué hace, cómo se confirma y tu privacidad.',
   },
   {
     id: 'registrar',
