@@ -326,7 +326,9 @@ svg { display: block; }
 }
 
 /* ── Piezas de página ─────────────────────────────────────────────────── */
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+/* Solo los lados: en el build este archivo puede cargar después del CSS de cada página,
+   y un margin/padding completo borraría el espacio vertical que esas páginas le dan. */
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: 24px; }
 .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
 .h-display { font-size: clamp(2.5rem, 5.6vw, 4.4rem); line-height: 1.03; font-weight: 600; letter-spacing: -0.04em; color: var(--ink); text-wrap: balance; }
 .h-section { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.08; font-weight: 600; letter-spacing: -0.032em; color: var(--ink); text-wrap: balance; }
