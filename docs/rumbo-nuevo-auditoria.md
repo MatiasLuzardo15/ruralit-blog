@@ -63,3 +63,11 @@ navegación real de `src/app/shell/BottomNav.tsx`).
    local, igual que la fuente de ruralia. ¿Se actualizan ambos documentos?
 7. **Mapa de potreros:** Plan y facturación de la app lo rotula «En desarrollo» en Pro, mientras el mapa ya
    está construido. El sitio dice «Mapa de potreros: Pro».
+
+## Decisiones del dueño durante el rediseño (2026-12-06)
+
+- Nada se presenta como «Próximamente». Ruli por WhatsApp sale disponible junto con la republicación del sitio.
+- En consecuencia: el sitio muestra a Ruli en la app y por WhatsApp como parte de Pro, sin «beta cerrada»; el rol
+  «Sin finanzas» aparece sin etiqueta; las labores agrícolas y el margen por campaña no se mencionan; Equipos se
+  quitó de Planes. Si alguna de esas piezas no llega con la republicación, hay que ajustar Inicio, Planes, FAQ,
+  Manual y el artículo de ayuda «Qué es Ruli».
