@@ -292,6 +292,46 @@ svg { display: block; }
 .site-menu__actions { display: grid; gap: 10px; margin-top: 20px; }
 .site-menu[hidden] { display: none; }
 
+/* Popover de Ayuda (escritorio). Se alinea con el logo, debajo de la cabecera. */
+.site-header__inner { position: relative; }
+.nav-pop { display: flex; }
+.site-nav .nav-pop > a { display: inline-flex; align-items: center; gap: 4px; }
+.nav-pop__chevron { width: 14px; height: 14px; transition: transform 0.16s var(--ease); }
+.nav-pop.is-open .nav-pop__chevron { transform: rotate(180deg); }
+.site-nav .nav-pop.is-open > a { color: var(--ink); background: rgba(28, 31, 29, 0.05); }
+.nav-pop__panel {
+  position: absolute; top: calc(100% - 6px); left: 24px; width: min(780px, calc(100% - 48px));
+  padding: 22px 22px 0; border-radius: var(--radius-card);
+  background: var(--canvas); border: 1px solid var(--hairline-soft);
+  box-shadow: 0 1px 0 rgba(28, 31, 29, 0.04), 0 28px 56px -32px rgba(28, 31, 29, 0.38);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity 0.16s var(--ease), transform 0.16s var(--ease), visibility 0s linear 0.16s;
+}
+/* Puente invisible entre «Ayuda» y el panel, para que el cursor no lo cierre al bajar. */
+.nav-pop__panel::before { content: ''; position: absolute; left: 0; right: 0; top: -18px; height: 18px; }
+.nav-pop.is-open .nav-pop__panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.nav-pop__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; }
+.nav-pop__label { margin: 0 0 6px; padding: 0 10px; font-size: 13px; font-weight: 500; color: var(--ink-muted); }
+.site-nav .nav-pop__start { display: grid; gap: 2px; padding: 9px 10px; border-radius: 14px; color: var(--ink); }
+.nav-pop__start-title { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+.nav-pop__start-detail { font-size: 14px; font-weight: 400; color: var(--ink-muted); }
+.nav-pop__sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; }
+.site-nav .nav-pop__section { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 14px; font-size: 15px; color: var(--ink-2); }
+.site-nav .nav-pop__start:hover, .site-nav .nav-pop__section:hover { background: var(--paper); color: var(--ink); }
+.nav-pop__foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+  margin: 18px -22px 0; padding: 12px 22px; border-top: 1px solid var(--hairline-soft);
+  border-radius: 0 0 var(--radius-card) var(--radius-card); background: color-mix(in srgb, var(--paper) 60%, var(--canvas));
+}
+.site-nav .nav-pop__foot a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; border-radius: 0; font-size: 14px; font-weight: 400; color: var(--ink-2); }
+.site-nav .nav-pop__foot a:hover { background: none; color: var(--ink); }
+.nav-pop__face { display: inline-flex; width: 30px; flex: none; }
+.nav-pop__face svg { width: 100%; height: auto; }
+.nav-pop__more { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; color: var(--link); white-space: nowrap; }
+.nav-pop__more .icon { width: 14px; height: 14px; transition: transform 0.14s var(--ease); }
+.nav-pop__foot a:hover .nav-pop__more .icon { transform: translateX(2px); }
+@media (prefers-reduced-motion: reduce) { .nav-pop__panel, .nav-pop__chevron { transition: none; transform: none; } }
+
 @media (max-width: 900px) {
   :root { --header-h: 60px; }
   .site-nav, .site-header__actions { display: none; }

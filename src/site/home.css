@@ -40,7 +40,8 @@
 /* ── Preguntas ────────────────────────────────────────────────────────── */
 .questions { padding: clamp(72px, 9vw, 128px) 0 clamp(48px, 6vw, 80px) !important; }
 .questions__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
-.questions__ruli { width: 132px; margin-bottom: 20px; }
+/* Ruli va debajo del texto, lejos del Ruli de la portada. */
+.questions__ruli { width: 132px; margin-top: 28px; }
 .questions__intro .lead { margin-top: 18px; }
 .questions__list { display: grid; gap: 10px; }
 .questions__list a {
@@ -56,8 +57,8 @@
 
 /* ── Funciones ────────────────────────────────────────────────────────── */
 .features { padding: clamp(32px, 5vw, 64px) 0 0 !important; }
-.features__head { margin-bottom: clamp(8px, 2vw, 24px); }
-.features__head .lead { margin-top: 16px; }
+.features__head { margin-bottom: clamp(8px, 2vw, 24px); text-align: center; }
+.features__head .lead { margin: 16px auto 0; }
 .feature {
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 88px);
   align-items: center; padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(40px, 6vw, 80px);
