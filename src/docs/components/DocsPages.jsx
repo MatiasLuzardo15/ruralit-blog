@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
 import {
-  DOC_ARTICLES, DOC_CATEGORIES, DOC_STARTING_POINTS, articlesOf, categoryHref, docHref,
+  DOCS_BASE, DOC_ARTICLES, DOC_CATEGORIES, DOC_STARTING_POINTS, articlesOf, categoryHref, docHref,
   getArticleByKey, getCategory, neighborsOf,
 } from '../content/index.js';
 import { formatDocDate } from '../content/text.js';
@@ -30,11 +30,16 @@ function Sheet({ tab, children, className = '' }) {
   );
 }
 
+/** Dónde estás: Ayuda / Tema. En un artículo, el tema es un enlace. */
 function TopicTab({ category, linked }) {
-  return linked ? (
-    <Link href={categoryHref(category.id)} className="dx-tab">{category.title}</Link>
-  ) : (
-    <span className="dx-tab" aria-current="page">{category.title}</span>
+  return (
+    <nav className="dx-tab" aria-label="Ruta">
+      <Link href={`${DOCS_BASE}/`}>Ayuda</Link>
+      <span className="dx-tab-sep" aria-hidden="true">/</span>
+      {linked
+        ? <Link href={categoryHref(category.id)}>{category.title}</Link>
+        : <span aria-current="page">{category.title}</span>}
+    </nav>
   );
 }
 
