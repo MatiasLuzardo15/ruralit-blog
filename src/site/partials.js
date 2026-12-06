@@ -35,6 +35,7 @@ function header(pagePath) {
   }).join('');
   return `<a class="skip-link" href="#contenido">Saltar al contenido</a>
 <header class="site-header" data-site-header>
+  <div class="site-bar"><p>Ruli ya responde por WhatsApp.<a href="/#ruli">Cómo funciona</a></p></div>
   <div class="site-header__inner">
     ${logo}
     <nav class="site-nav" aria-label="Principal">${links}</nav>
