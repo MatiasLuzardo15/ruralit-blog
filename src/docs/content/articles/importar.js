@@ -1,24 +1,21 @@
 import { h2, list, note, p, steps, table, tip, warn } from '../blocks.js';
 
-const UPDATED = '2026-10-05';
+const UPDATED = '2026-12-06';
 
 export const importarArticles = [
   {
     slug: 'importar-desde-excel',
     category: 'importar',
-    title: 'Importar movimientos o stock desde Excel o CSV',
+    title: 'Importar ingresos, gastos o stock desde Excel o CSV',
     summary: 'Sube una planilla, elige la hoja y el destino, asocia las columnas, revisa los errores e importa en segundo plano.',
     keywords: ['excel', 'csv', 'planilla', 'xlsx', 'xls', 'importar', 'cargar muchos', 'migrar', 'mapeo', 'columnas', 'hoja de cálculo', 'google sheets'],
     updated: UPDATED,
     related: ['importar/preparar-tu-planilla', 'importar/factura-pdf', 'planes/gratis-pro-y-equipos'],
     blocks: [
-      p('Si ya llevabas tus números en una planilla, no hace falta escribirlos de nuevo. El importador lee archivos **.xlsx, .xls y .csv** y carga muchas filas de una vez, a **Movimientos**, a **Stock** o a los dos.'),
+      p('Si ya llevabas tus números en una planilla, no hace falta escribirlos de nuevo. El importador lee archivos **.xlsx, .xls y .csv** y carga muchas filas de una vez: ingresos y gastos, entradas y salidas de stock, o las dos cosas.'),
 
       h2('Dónde está'),
-      list(
-        '**En la computadora**: el botón **Importar** de Inicio → **Importar Excel**.',
-        '**En el celular**: el botón **+** junto al cuadro de registro → **Importar Excel**.',
-      ),
+      p('En **Nuevo dato** (en el celular, el botón **+**), dentro de **Importar datos**, elige **Excel de movimientos** o **Excel de stock**.'),
 
       h2('Los seis pasos'),
       steps(
@@ -35,7 +32,7 @@ export const importarArticles = [
       warn('No cierres ni recargues la pestaña hasta que termine. La importación vive en esa pestaña abierta: si la cierras, se detiene y las filas que faltaban no se cargan.'),
 
       h2('Cuántas planillas por día'),
-      p('En el plan **Gratis** puedes iniciar hasta **3 importaciones de Excel por día**. En Pro y Equipos no hay límite diario. El cupo solo se descuenta cuando confirmas la importación, no al abrir el archivo.'),
+      p('En el plan **Gratis** puedes iniciar hasta **3 importaciones de Excel por día**. En Pro no hay límite diario. El cupo solo se descuenta cuando confirmas la importación, no al abrir el archivo.'),
       note('Tu planilla se lee en tu dispositivo: el archivo no se sube a ningún servidor, solo se guardan las filas que importas.'),
     ],
   },
@@ -51,7 +48,7 @@ export const importarArticles = [
     blocks: [
       p('No hace falta una plantilla especial: Ruralit se adapta a tu planilla con el paso de mapeo. Alcanza con que tenga **una fila de encabezados** y **una fila por registro**.'),
 
-      h2('Para movimientos'),
+      h2('Para ingresos y gastos'),
       table(
         ['Campo de Ruralit', '¿Obligatorio?', 'Ejemplo'],
         ['Fecha', 'Sí', '15/03/2026'],
@@ -95,13 +92,13 @@ export const importarArticles = [
     summary: 'Sube el PDF de un comprobante y Ruralit detecta fecha, importe, moneda, proveedor y categoría para que confirmes.',
     keywords: ['factura', 'ticket', 'pdf', 'comprobante', 'boleta', 'leer factura', 'proveedor', 'escanear', 'ocr'],
     updated: UPDATED,
-    related: ['importar/importar-desde-excel', 'registrar/carga-detallada'],
+    related: ['importar/importar-desde-excel', 'registrar/ingresos-y-gastos'],
     blocks: [
-      p('Cuando un proveedor te manda la factura en PDF, puedes registrarla sin copiar los datos a mano. Cada PDF genera **un** movimiento.'),
+      p('Cuando un proveedor te manda la factura en PDF, puedes registrarla sin copiar los datos a mano. Cada PDF genera **un** registro.'),
 
       h2('Cómo se hace'),
       steps(
-        'Abre **Factura PDF**: desde **Importar** en Inicio (computadora) o desde el botón **+** (celular).',
+        'Abre **Nuevo dato › Importar datos › Factura PDF**.',
         'Arrastra el PDF o elígelo. Ruralit extrae el texto y detecta importes, fecha y proveedor.',
         'Revisa lo detectado: **Fecha de Emisión**, **Importe Total**, moneda, **Proveedor / Concepto**, **Tipo de Registro** y **Categoría Asociada** (con una categoría sugerida).',
         'Si la compra también suma stock, activa **Registrar también impacto en Inventario / Stock** y completa recurso y cantidad.',
@@ -113,7 +110,7 @@ export const importarArticles = [
         'PDFs **legibles**, con texto seleccionable: los que generan los sistemas de facturación.',
         'Una factura o un ticket por archivo.',
       ),
-      note('Una foto o un escaneo guardado como PDF no tiene texto que leer. En ese caso, registra la factura con el [registro rápido](/docs/registrar/registro-rapido) o la [carga detallada](/docs/registrar/carga-detallada).'),
+      note('Una foto o un escaneo guardado como PDF no tiene texto que leer. En ese caso, cárgala como un [gasto](/docs/registrar/ingresos-y-gastos) o, en Ruralit Pro, cuéntasela a [Ruli](/docs/ruli/que-es-ruli). La importación de facturas en PDF no se ofrece en iPhone.'),
       tip('El PDF se analiza en tu dispositivo y no consume el cupo diario de importaciones de Excel.'),
     ],
   },

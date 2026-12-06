@@ -16,7 +16,7 @@ export const supportHref = subject =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${SUPPORT_EMAIL}&su=${encodeURIComponent(subject)}`;
 
 /** Frases de ejemplo: el buscador se usa como el cuadro «¿Qué pasó hoy?» de la app. */
-const SEARCH_EXAMPLES = ['dictar un gasto', 'stock mínimo', 'ejercicio agrícola', 'invitar al contador', 'IVA', 'importar Excel'];
+const SEARCH_EXAMPLES = ['armar el rodeo', 'cambio de potrero', 'stock mínimo', 'orden de trabajo', 'invitar al contador', 'importar Excel'];
 
 const articleCount = count => `${count} ${count === 1 ? 'artículo' : 'artículos'}`;
 

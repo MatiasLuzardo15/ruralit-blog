@@ -3,9 +3,12 @@ import { slugify } from './text.js';
 import { primerosPasosArticles } from './articles/primeros-pasos.js';
 import { ruliArticles } from './articles/ruli.js';
 import { registrarArticles } from './articles/registrar.js';
-import { movimientosArticles } from './articles/movimientos.js';
-import { stockArticles } from './articles/stock.js';
-import { ganaderiaArticles } from './articles/ganaderia.js';
+import { actividadArticles } from './articles/actividad.js';
+import { animalesArticles } from './articles/animales.js';
+import { potrerosArticles } from './articles/potreros.js';
+import { agriculturaArticles } from './articles/agricultura.js';
+import { insumosArticles } from './articles/insumos.js';
+import { tareasArticles } from './articles/tareas.js';
 import { balancesArticles } from './articles/balances.js';
 import { proyectosArticles } from './articles/proyectos.js';
 import { reportesArticles } from './articles/reportes.js';
@@ -26,9 +29,12 @@ const ARTICLES_BY_CATEGORY = {
   'primeros-pasos': primerosPasosArticles,
   ruli: ruliArticles,
   registrar: registrarArticles,
-  movimientos: movimientosArticles,
-  stock: stockArticles,
-  ganaderia: ganaderiaArticles,
+  actividad: actividadArticles,
+  animales: animalesArticles,
+  potreros: potrerosArticles,
+  agricultura: agriculturaArticles,
+  insumos: insumosArticles,
+  tareas: tareasArticles,
   balances: balancesArticles,
   proyectos: proyectosArticles,
   reportes: reportesArticles,
@@ -56,8 +62,8 @@ export const DOC_STARTING_POINTS = [
   'primeros-pasos/que-es-ruralit',
   'primeros-pasos/crear-tu-cuenta',
   'primeros-pasos/configuracion-inicial',
-  'registrar/registro-rapido',
-  'balances/leer-el-balance',
+  'registrar/nuevo-dato',
+  'animales/arma-tu-rodeo',
   'equipo/invitar-a-tu-equipo',
 ];
 

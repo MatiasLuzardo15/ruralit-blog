@@ -1,6 +1,6 @@
 import { h2, list, note, p, path, steps, table, tip, warn } from '../blocks.js';
 
-const UPDATED = '2026-10-05';
+const UPDATED = '2026-12-06';
 
 export const seguridadArticles = [
   {
@@ -13,19 +13,19 @@ export const seguridadArticles = [
     related: ['seguridad/bloqueo-con-pin', 'seguridad/pregunta-de-seguridad', 'ajustes/notificaciones'],
     blocks: [
       p('Con la verificación en dos pasos, para entrar a tu cuenta no alcanza con la contraseña: también hace falta un código que genera una app en tu teléfono. Aunque alguien conozca tu contraseña, no puede entrar sin tu teléfono.'),
-      path('Ajustes', 'Mi cuenta', 'Seguridad', 'Autenticación en Dos Pasos (2FA)'),
+      path('Ajustes', 'Mi cuenta', 'Seguridad', 'Verificación en dos pasos'),
 
       h2('Activarla'),
       steps(
         'Instala en tu teléfono una app de autenticación, como **Google Authenticator** o **Authy**.',
-        'En Ruralit, toca **Comenzar Activación**.',
+        'En Ruralit, toca **Activar**.',
         'Con la app, **escanea el código QR** que aparece en pantalla.',
         'Escribe el **código de 6 dígitos** que muestra la app para confirmar.',
       ),
-      p('Desde ese momento, cada vez que inicies sesión en un dispositivo nuevo, Ruralit te pide el código de la app.'),
+      p('Desde ese momento, Ruralit te pide el código al iniciar sesión en un dispositivo nuevo o cuando vence la sesión.'),
 
       h2('Desactivarla'),
-      p('Desde la misma sección, **Desactivar 2FA**. Tu cuenta vuelve a pedir solo correo y contraseña.'),
+      p('Desde la misma sección, **Desactivar**. Tu cuenta vuelve a pedir solo correo y contraseña.'),
       warn('Si cambias de teléfono, pasa tus cuentas a la app de autenticación del teléfono nuevo **antes** de borrar el viejo. Sin la app no vas a poder generar el código.'),
     ],
   },
@@ -40,11 +40,11 @@ export const seguridadArticles = [
     related: ['seguridad/verificacion-en-dos-pasos', 'ayuda/olvide-mi-pin'],
     blocks: [
       p('El PIN protege Ruralit en **un dispositivo concreto**: si alguien toma tu teléfono con la sesión abierta, no puede ver tus números sin el código.'),
-      path('Ajustes', 'Mi cuenta', 'Seguridad', 'Bloqueo de Aplicación (PIN)'),
+      path('Ajustes', 'Mi cuenta', 'Seguridad', 'Bloqueo con PIN'),
 
       h2('Activarlo'),
       steps(
-        'Toca para crear tu PIN.',
+        'Toca **Activar** en Bloqueo con PIN.',
         'Ingresa 4 dígitos.',
         'Vuelve a ingresarlos para confirmar.',
       ),
@@ -71,11 +71,12 @@ export const seguridadArticles = [
     related: ['seguridad/bloqueo-con-pin', 'seguridad/verificacion-en-dos-pasos'],
     blocks: [
       p('La pregunta de seguridad es otra capa de protección, pero a diferencia del PIN, **viaja con tu cuenta**: se pide en cualquier dispositivo en el que abras Ruralit.'),
-      path('Ajustes', 'Mi cuenta', 'Seguridad', 'Preguntas de Seguridad (MFA)'),
+      path('Ajustes', 'Mi cuenta', 'Seguridad', 'Pregunta de seguridad'),
+      note('Para configurarla, primero activa el PIN o la verificación en dos pasos.'),
       steps(
         'Elige una pregunta de la lista o escribe una personalizada.',
         'Escribe la respuesta.',
-        'Toca **Guardar y Activar**.',
+        'Toca **Guardar y activar**.',
       ),
       tip('La verificación no distingue entre mayúsculas y minúsculas. Elige una respuesta que recuerdes pero que nadie pueda adivinar mirando tus redes.'),
     ],
@@ -109,7 +110,7 @@ export const seguridadArticles = [
       ),
 
       h2('Llevarte tus datos'),
-      p('La exportación de movimientos está disponible en todos los planes. Ver [Exportar e imprimir movimientos](/docs/movimientos/exportar-e-imprimir).'),
+      p('La exportación de ingresos y gastos en CSV y PDF está disponible en todos los planes. Ver [Exportar o imprimir desde Actividad](/docs/actividad/exportar-e-imprimir).'),
       note('El detalle legal está en la [Política de privacidad](/privacidad/) y los [Términos de uso](/terminos/).'),
     ],
   },

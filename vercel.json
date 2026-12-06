@@ -4,6 +4,21 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/docs/registrar/registro-rapido", "destination": "/docs/registrar/nuevo-dato", "permanent": true },
+    { "source": "/docs/registrar/carga-detallada", "destination": "/docs/registrar/ingresos-y-gastos", "permanent": true },
+    { "source": "/docs/registrar/dictado-por-voz", "destination": "/docs/ruli/que-es-ruli", "permanent": true },
+    { "source": "/docs/movimientos/:path*", "destination": "/docs/actividad/:path*", "permanent": true },
+    { "source": "/docs/stock/que-es-el-stock", "destination": "/docs/insumos/que-son-los-insumos", "permanent": true },
+    { "source": "/docs/stock/agregar-un-recurso", "destination": "/docs/insumos/agregar-un-insumo", "permanent": true },
+    { "source": "/docs/stock/registrar-cambios-de-stock", "destination": "/docs/insumos/cambios-de-stock", "permanent": true },
+    { "source": "/docs/stock/registrar-stock-con-una-frase", "destination": "/docs/insumos/cambios-de-stock", "permanent": true },
+    { "source": "/docs/stock/stock-minimo-y-alertas", "destination": "/docs/insumos/stock-minimo-y-alertas", "permanent": true },
+    { "source": "/docs/stock/:path*", "destination": "/docs/insumos", "permanent": true },
+    { "source": "/docs/ganaderia/:path*", "destination": "/docs/animales/:path*", "permanent": true },
+    { "source": "/docs/equipo/actividad-del-equipo", "destination": "/docs/equipo/cambios-del-equipo", "permanent": true },
+    { "source": "/docs/ayuda/el-dictado-no-funciona", "destination": "/docs/ayuda/no-veo-a-ruli", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
