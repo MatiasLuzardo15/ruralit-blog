@@ -299,19 +299,20 @@
 .dx-sheet-inner { padding: 48px 56px 56px; }
 .dx-tab + .dx-sheet-inner { padding-top: 18px; }
 
-/* El tema, arriba del título. */
+/* La ruta, arriba del título: Ayuda / Tema. */
 .dx-tab {
-  display: inline-flex;
-  margin: 40px 0 0 56px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--sage-bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 40px 56px 0;
   font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-2);
-  transition: background 0.16s var(--ease);
+  color: var(--ink-muted);
 }
-a.dx-tab:hover { background: #DCE6D6; color: var(--ink); }
+.dx-tab a { color: var(--ink-muted); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color 0.16s var(--ease), text-decoration-color 0.16s var(--ease); }
+.dx-tab a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.dx-tab [aria-current] { color: var(--ink-2); }
+.dx-tab-sep { color: var(--hairline); }
 
 .dx-sheet-head { padding-bottom: 28px; margin-bottom: 4px; border-bottom: 1px solid var(--hairline-soft); }
 .dx-title {
@@ -745,7 +746,7 @@ a.dx-tab:hover { background: #DCE6D6; color: var(--ink); }
   .dx-spine { display: none; }
   .dx-page-main { padding-top: 16px; }
   .dx-sheet-inner { padding: 36px 36px 44px; }
-  .dx-tab { margin: 32px 0 0 36px; }
+  .dx-tab { margin: 32px 36px 0; }
 
   .dx-mobile-bar {
     position: sticky;
@@ -798,7 +799,7 @@ a.dx-tab:hover { background: #DCE6D6; color: var(--ink); }
   .dx-mobile-bar { margin: 0 -12px; padding: 10px 12px; }
   .dx-sheet { border-radius: var(--radius-card); }
   .dx-sheet-inner { padding: 28px 20px 36px; }
-  .dx-tab { margin: 24px 0 0 20px; }
+  .dx-tab { margin: 24px 20px 0; }
   .dx-anchor { display: none; }
   .dx-p, .dx-list li, .dx-steps li { font-size: 16px; }
   .dx-line { flex-direction: column; gap: 4px; }

@@ -17,9 +17,12 @@
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .hero__note { margin-top: 14px; font-size: 14px; color: var(--ink-muted); }
 /* El dibujo crece con el ancho (proporción 1440 × 540) para no recortar las lomas en monitores anchos. */
-.hero__art { position: relative; width: 100%; height: clamp(280px, 37.5vw, 820px); margin-top: clamp(-96px, -5vw, -24px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%); mask-image: linear-gradient(to bottom, transparent 0, #000 9%); }
-.hero__art .ill--hero { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__art { position: relative; width: 100%; height: clamp(280px, 37.5vw, 820px); margin-top: clamp(-96px, -5vw, -24px); }
+/* El paisaje se funde arriba con el cielo y abajo con el papel de la sección siguiente.
+   La máscara va solo en el dibujo, para que Ruli y su globo queden nítidos. */
+.hero__art .ill--hero { position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 70%, transparent 100%); }
 .hero__ruli { position: absolute; left: 54%; bottom: 5%; width: clamp(104px, 11vw, 168px); z-index: 2; }
 .bubble {
   position: absolute; background: var(--canvas); color: var(--ink); border-radius: 18px;
@@ -164,11 +167,11 @@
 .plans { padding: clamp(32px, 5vw, 64px) 0 !important; }
 .plans__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 28px; }
 .plans__head .h-section { max-width: 16em; }
-.plans__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 920px; }
+.plans__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .plan { display: flex; flex-direction: column; padding: 28px; border-radius: var(--radius-sheet); background: var(--canvas); border: 1px solid var(--hairline-soft); }
 .plan h3 { font-size: 26px; font-weight: 600; letter-spacing: -0.025em; }
 .plan__lead { margin-top: 4px; color: var(--ink-muted); }
-.plan ul { display: grid; gap: 10px; margin: 22px 0 26px; flex: 1; }
+.plan ul { display: grid; align-content: start; gap: 10px; margin: 22px 0 26px; flex: 1; }
 .plan li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.4; }
 .plan li .icon { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--ruli-side); }
 .plan--pro { background: linear-gradient(170deg, #FFFFFF 0%, #F3F6F0 100%); border-color: var(--hairline); }
