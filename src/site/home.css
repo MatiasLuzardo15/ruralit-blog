@@ -6,22 +6,16 @@
 .home .hero {
   position: relative;
   padding-top: calc(var(--header-h) + clamp(40px, 7vw, 88px));
-  background: var(--forest-800); color: #FFFFFF;
+  background: linear-gradient(180deg, var(--sky) 0%, #EEF1EA 46%, var(--paper) 100%);
   overflow: hidden;
 }
 .hero__copy { position: relative; z-index: 2; }
-.hero__copy .kicker { margin-bottom: 18px; color: var(--forest-100); }
-.hero__copy .h-display { color: #FFFFFF; }
-.hero__copy .lead { color: var(--forest-100); }
-.hero .btn--primary { background: #FFFFFF; color: var(--forest-800); }
-.hero .btn--primary:hover { background: var(--forest-100); }
-.hero .btn--soft { background: transparent; color: #FFFFFF; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7); }
-.hero .btn--soft:hover { background: rgba(255, 255, 255, 0.08); }
+.hero__copy .kicker { margin-bottom: 18px; color: var(--ink-muted); }
 .hero__copy .h-display { max-width: 12.5em; }
-.hero__accent { color: var(--forest-200); }
+.hero__accent { color: var(--ink-muted); }
 .hero__copy .lead { margin-top: 22px; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.hero__note { margin-top: 14px; font-size: 14px; color: var(--forest-100); }
+.hero__note { margin-top: 14px; font-size: 14px; color: var(--ink-muted); }
 /* El dibujo crece con el ancho (proporción 1440 × 540) para no recortar las lomas en monitores anchos. */
 .hero__art { position: relative; width: 100%; height: clamp(280px, 37.5vw, 820px); margin-top: clamp(-96px, -5vw, -24px);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%); mask-image: linear-gradient(to bottom, transparent 0, #000 9%); }
@@ -199,3 +193,5 @@
 .closing__art .ill--closing { position: absolute; inset: 0; width: 100%; height: 100%; }
 .closing__ruli { position: absolute; left: 50%; bottom: 14%; width: clamp(96px, 9vw, 140px); transform: translateX(-50%); }
 .home .site-footer { margin-top: 0; }
+.home .site-footer__art { background: var(--ill-sage); }
+.home .site-footer__art .ill--band { stroke: #95A68E; }
